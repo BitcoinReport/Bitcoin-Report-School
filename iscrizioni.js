@@ -17,7 +17,12 @@
     // link early bird fino alla scadenza, link prezzo pieno dopo.
     btcPayEarly: 'https://pos.btcpayserver.it/apps/2cbez9ZCV1ocAe73xzMpkbBbG3fF/pos',
     btcPayFull: 'https://pos.btcpayserver.it/apps/4XzwDVx7FNtmjQ227FK9DLmEkiNs/pos',
-    startLabel: '3 dicembre'
+    startLabel: '3 dicembre',
+    // Codice sconto (case-insensitive): prezzo scontato fino alla scadenza.
+    // Il link BTCPay per il prezzo scontato e' btcPayEarly (la fattura da 170 euro).
+    discountCode: 'PRIMOCICLO',
+    discountDeadline: '2026-12-23T23:59:59+01:00',
+    discountPrice: 170
   };
 
   cfg.isEarlyBird = function (now) {
@@ -25,12 +30,25 @@
     return t <= new Date(cfg.earlyBirdDeadline).getTime();
   };
 
-  cfg.btcPayLink = function (now) {
-    return cfg.isEarlyBird(now) ? cfg.btcPayEarly : cfg.btcPayFull;
+  // 'none' | 'valid' | 'expired' | 'invalid'
+  cfg.codeStatus = function (code, now) {
+    var c = String(code || '').trim().toUpperCase();
+    if (!c) return 'none';
+    if (c !== cfg.discountCode) return 'invalid';
+    var t = (now instanceof Date ? now : new Date()).getTime();
+    return t <= new Date(cfg.discountDeadline).getTime() ? 'valid' : 'expired';
   };
 
-  cfg.currentPrice = function (now) {
-    return cfg.isEarlyBird(now) ? cfg.priceEarly : cfg.priceFull;
+  cfg.currentPrice = function (now, code) {
+    var p = cfg.priceFull;
+    if (cfg.isEarlyBird(now)) p = Math.min(p, cfg.priceEarly);
+    if (cfg.codeStatus(code, now) === 'valid') p = Math.min(p, cfg.discountPrice);
+    return p;
+  };
+
+  // Fattura BTCPay: quella da 170 euro se il prezzo e' scontato, altrimenti da 200.
+  cfg.btcPayLink = function (now, code) {
+    return cfg.currentPrice(now, code) < cfg.priceFull ? cfg.btcPayEarly : cfg.btcPayFull;
   };
 
   // "22 novembre" ricavato dalla scadenza, in fuso Europe/Rome
@@ -38,6 +56,12 @@
     return new Intl.DateTimeFormat('it-IT', {
       day: 'numeric', month: 'long', timeZone: 'Europe/Rome'
     }).format(new Date(cfg.earlyBirdDeadline));
+  };
+
+  cfg.discountDayLabel = function () {
+    return new Intl.DateTimeFormat('it-IT', {
+      day: 'numeric', month: 'long', timeZone: 'Europe/Rome'
+    }).format(new Date(cfg.discountDeadline));
   };
 
   cfg.bannerTitle = function (now) {

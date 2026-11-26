@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Com&rsquo;&egrave; andata? E adesso? &mdash; Bitcoin Report School</title>
+<meta name="description" content="Il modulo finale per chi ha seguito il primo ciclo del percorso Bitcoin per principianti.">
+<meta name="author" content="Mike &mdash; Bitcoin Report Italia">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://bitcoinreportschool.com/modulo-percorso.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="iscrizioni.js"></script>
+<style>
+:root {
+  --bg: #07080a;
+  --bg2: #0d0e14;
+  --bg3: #13141c;
+  --gold: #f7931a;
+  --gold-dim: rgba(247,147,26,0.10);
+  --gold-dim2: rgba(247,147,26,0.05);
+  --green: #22d3a0;
+  --red: #f87171;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8e4dc;
+  --text2: #9a9790;
+  --text3: #4a4844;
+  --mono: 'DM Mono', monospace;
+  --sans: 'Outfit', sans-serif;
+  --serif: 'Playfair Display', serif;
+}
+[data-theme="light"] {
+  --bg: #f8f6f1;
+  --bg2: #eeeae2;
+  --bg3: #e4e0d8;
+  --text: #1a1814;
+  --text2: #5a5650;
+  --text3: #a0a090;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.14);
+  --gold-dim: rgba(247,147,26,0.12);
+  --gold-dim2: rgba(247,147,26,0.06);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); transition: background .3s, color .3s; }
+
+#reading-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--gold); z-index: 9999; transition: width .1s; pointer-events: none; }
+
+.theme-btn { position: fixed; top: 1rem; right: 1rem; z-index: 900; background: var(--bg3); border: 1px solid var(--border2); border-radius: 6px; padding: .4rem .7rem; font-family: var(--mono); font-size: .72rem; color: var(--text2); cursor: pointer; transition: all .2s; }
+.theme-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+.nav-home-btn { font-family: var(--mono); font-size: 0.72rem; color: var(--text2); text-decoration: none; padding: 0.3rem 0.7rem; border: 1px solid var(--border); border-radius: 5px; letter-spacing: 0.05em; transition: color 0.2s, border-color 0.2s; white-space: nowrap; flex-shrink: 0; }
+.nav-home-btn:hover { color: var(--gold); border-color: var(--gold); }
+.site-nav { border-bottom: 1px solid var(--border); padding: .85rem 2rem; display: flex; align-items: center; justify-content: space-between; background: var(--bg); position: sticky; top: 0; z-index: 800; gap: 1rem; }
+.nav-logo { font-family: var(--mono); font-size: .82rem; color: var(--gold); text-decoration: none; letter-spacing: .08em; }
+.nav-cat { font-family: var(--mono); font-size: .6rem; color: var(--text2); }
+
+.hero { padding: 4rem 2rem 2.5rem; max-width: 860px; margin: 0 auto; }
+.hero-eyebrow { font-family: var(--mono); font-size: .62rem; color: var(--gold); letter-spacing: .2em; text-transform: uppercase; margin-bottom: 1.2rem; opacity: .85; }
+.hero h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: var(--text); line-height: 1.12; margin-bottom: .7rem; }
+.hero-subtitle { font-size: 1.05rem; color: var(--text2); line-height: 1.7; margin-bottom: 1.4rem; max-width: 580px; font-weight: 300; }
+.hero-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-family: var(--mono); font-size: .62rem; color: var(--text2); }
+.hero-meta span { display: flex; align-items: center; gap: .3rem; }
+
+.outer { max-width: 920px; margin: 0 auto; padding: 0 2rem 6rem; }
+.section-eyebrow { font-family: var(--mono); font-size: .55rem; color: var(--text2); text-transform: uppercase; letter-spacing: .18em; margin-bottom: 1.2rem; padding-bottom: .5rem; border-bottom: 1px solid var(--border); }
+
+/* ── PDF BANNER ── */
+.pdf-banner { display: flex; align-items: center; gap: 1rem; background: var(--bg2); border: 1px solid rgba(247,147,26,.2); border-radius: 10px; padding: 1rem 1.4rem; margin-top: 2.5rem; text-decoration: none; transition: border-color .2s, background .2s; }
+.pdf-banner:hover { border-color: var(--gold); background: var(--bg3); }
+.pdf-icon { font-size: 1.6rem; flex-shrink: 0; }
+.pdf-text-wrap { display: flex; flex-direction: column; gap: .15rem; }
+.pdf-badge { align-self: flex-start; font-family: var(--mono); font-size: .55rem; color: #000; background: var(--gold); border-radius: 20px; padding: .15rem .6rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; margin-bottom: .2rem; }
+.pdf-title { font-family: var(--sans); font-size: 1rem; color: var(--gold); font-weight: 700; }
+.pdf-subtitle { font-size: .78rem; color: var(--text2); line-height: 1.55; }
+.pdf-arrow { margin-left: auto; font-family: var(--mono); font-size: .75rem; color: var(--gold); flex-shrink: 0; white-space: nowrap; }
+@media(max-width: 560px) { .pdf-banner { flex-wrap: wrap; } .pdf-arrow { margin-left: 0; } }
+
+/* ── PREZZI ── */
+.ws-price-table { display: flex; flex-direction: column; gap: .5rem; margin-top: 1.2rem; }
+.ws-price-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: .8rem 1.1rem; }
+.ws-price-row.ws-price-highlight { border-color: rgba(247,147,26,.4); background: var(--gold-dim2); }
+.ws-price-label { font-size: .88rem; color: var(--text); }
+.ws-price-value { font-family: var(--mono); font-weight: 700; color: var(--gold); font-size: .95rem; white-space: nowrap; }
+.ws-earlybird-note { font-family: var(--mono); font-size: .72rem; color: var(--gold); margin-top: .9rem; line-height: 1.6; }
+
+/* ── TOTALE DA PAGARE (vicino alle istruzioni di pagamento) ── */
+.ws-total-box { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; background: var(--gold-dim2); border: 1px solid rgba(247,147,26,.35); border-radius: 8px; padding: .85rem 1.1rem; margin-bottom: 1rem; }
+.ws-total-label { font-family: var(--mono); font-size: .68rem; color: var(--text2); text-transform: uppercase; letter-spacing: .08em; }
+.ws-total-value { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; color: var(--gold); text-align: right; }
+
+/* ── CALENDAR (solo descrittivo, non cliccabile) ── */
+.ws-calendar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.ws-date-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; }
+.ws-date-num { font-family: var(--mono); font-size: .52rem; color: var(--gold); opacity: .7; text-transform: uppercase; letter-spacing: .15em; margin-bottom: .4rem; }
+.ws-date-topic { font-family: var(--sans); font-weight: 700; font-size: .95rem; color: var(--text); margin-bottom: .35rem; line-height: 1.3; }
+.ws-date-when { font-family: var(--mono); font-size: .65rem; color: var(--text2); margin-bottom: .3rem; }
+.ws-date-desc { font-size: .78rem; color: var(--text2); line-height: 1.55; margin-top: .4rem; }
+.ws-calendar-empty { font-family: var(--mono); font-size: .8rem; color: var(--text2); padding: 1rem 0; }
+
+/* ── FORM ── */
+.ws-form-outer { margin-top: 3.5rem; }
+.ws-form { display: flex; flex-direction: column; gap: 0; }
+.form-block { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem 1.8rem; margin-bottom: 1rem; }
+.form-block-title { font-family: var(--mono); font-size: .62rem; color: var(--gold); text-transform: uppercase; letter-spacing: .14em; margin-bottom: 1.2rem; opacity: .9; }
+.required { color: var(--red); margin-left: .1rem; }
+
+/* ── FIELDS ── */
+.field-wrap { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+.field-wrap:last-child { margin-bottom: 0; }
+.field-label { font-family: var(--mono); font-size: .68rem; color: var(--text2); letter-spacing: .04em; }
+.field-hint { font-family: var(--mono); font-size: .6rem; color: var(--text2); }
+.field-input { background: var(--bg3); border: 1px solid var(--border2); border-radius: 7px; padding: .65rem .9rem; font-family: var(--sans); font-size: .9rem; color: var(--text); width: 100%; transition: border-color .2s; outline: none; }
+.field-input:focus { border-color: var(--gold); }
+.field-input::placeholder { color: var(--text3); }
+.field-textarea { resize: vertical; min-height: 70px; }
+.field-file { padding: .5rem .7rem; cursor: pointer; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+@media(max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
+
+/* ── WORKSHOP CHECKBOXES ── */
+.ws-select-all-label { display: flex; align-items: center; gap: .7rem; font-family: var(--mono); font-size: .72rem; color: var(--gold); cursor: pointer; margin-bottom: 1rem; padding-bottom: .8rem; border-bottom: 1px solid var(--border); }
+.ws-select-all-label input { accent-color: var(--gold); width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+.ws-list { display: flex; flex-direction: column; gap: .5rem; }
+.ws-check-label { display: flex; align-items: flex-start; gap: .7rem; font-family: var(--sans); font-size: .88rem; color: var(--text); cursor: pointer; padding: .65rem .8rem; border-radius: 7px; border: 1px solid var(--border); background: var(--bg3); transition: border-color .15s, background .15s; }
+.ws-check-label:hover { border-color: rgba(247,147,26,.3); }
+.ws-check-label input { accent-color: var(--gold); width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; margin-top: .15rem; }
+.ws-check-label.checked { border-color: rgba(247,147,26,.4); background: var(--gold-dim2); }
+.ws-check-date { font-family: var(--mono); font-size: .62rem; color: var(--text2); margin-top: .2rem; display: block; }
+.ws-check-desc { font-size: .78rem; color: var(--text2); margin-top: .2rem; display: block; line-height: 1.5; }
+.ws-list-empty { font-family: var(--mono); font-size: .8rem; color: var(--text2); padding: .5rem 0; }
+
+/* ── RADIO BUTTONS ── */
+.radio-group { display: flex; flex-direction: column; gap: .7rem; margin-bottom: 1.2rem; }
+.radio-option { display: flex; align-items: flex-start; gap: .9rem; padding: .9rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg3); cursor: pointer; transition: border-color .15s, background .15s; }
+.radio-option:has(input:checked) { border-color: var(--gold); background: var(--gold-dim2); }
+.radio-option input[type="radio"] { accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; margin-top: .15rem; }
+.radio-label { font-family: var(--sans); font-size: .92rem; color: var(--text); font-weight: 500; }
+
+/* ── PAYMENT DETAIL ── */
+.payment-detail { border-top: 1px solid var(--border); padding-top: 1.2rem; margin-top: .2rem; }
+.payment-detail-title { font-family: var(--mono); font-size: .58rem; color: var(--text2); text-transform: uppercase; letter-spacing: .14em; margin-bottom: .9rem; }
+.iban-box { background: var(--bg3); border: 1px solid var(--border2); border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: .9rem; }
+.iban-row { display: flex; align-items: flex-start; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--border); }
+.iban-row:last-child { border-bottom: none; padding-bottom: 0; }
+.iban-label { font-family: var(--mono); font-size: .6rem; color: var(--text2); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; min-width: 6.5rem; padding-top: .05rem; }
+.iban-value { font-family: var(--mono); font-size: .8rem; color: var(--text); word-break: break-all; }
+.payment-note { font-family: var(--mono); font-size: .68rem; color: var(--text2); margin-top: .8rem; line-height: 1.65; }
+
+/* ── SUBMIT ── */
+.submit-btn { width: 100%; background: var(--gold); color: #000; font-family: var(--mono); font-size: .82rem; font-weight: 700; padding: 1rem 1.5rem; border-radius: 8px; border: none; cursor: pointer; letter-spacing: .06em; text-transform: uppercase; transition: opacity .2s, transform .15s; }
+.submit-btn:hover { opacity: .88; transform: translateY(-1px); }
+.submit-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.ws-msg { font-family: var(--mono); font-size: .72rem; margin-top: .9rem; line-height: 1.6; min-height: 1.2rem; }
+.ws-msg.ok { color: var(--green); }
+.ws-msg.err { color: var(--red); }
+.ws-success-pdf { display: inline-flex; align-items: center; gap: .4rem; margin-top: .5rem; padding: .4rem .8rem; border: 1px solid var(--gold); border-radius: 6px; color: var(--gold); text-decoration: none; font-family: var(--mono); font-size: .72rem; transition: background .2s, color .2s; }
+.ws-success-pdf:hover { background: var(--gold); color: var(--bg); }
+
+footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-family: var(--mono); font-size: .65rem; color: var(--text2); }
+footer a { color: var(--text2); text-decoration: none; }
+footer a:hover { color: var(--gold); }
+
+/* ── CICLO 2: programma, prezzi, avvisi, FAQ ── */
+.ws-extra-row { grid-column: 1 / -1; border: 1px dashed var(--border2); border-radius: 10px; padding: .8rem 1.3rem; font-size: .8rem; color: var(--text2); line-height: 1.55; background: transparent; }
+.ws-extra-row strong { color: var(--text); font-weight: 600; }
+.ws-extra-row .ws-date-num { margin-bottom: .2rem; }
+.ws-price-old { text-decoration: line-through; color: var(--text2); font-weight: 400; margin-right: .6rem; }
+.ws-price-note { font-family: var(--mono); font-size: .66rem; color: var(--text2); margin-top: .3rem; line-height: 1.6; }
+.ws-price-badge { display: inline-block; font-family: var(--mono); font-size: .55rem; color: #000; background: var(--gold); border-radius: 20px; padding: .12rem .55rem; letter-spacing: .06em; text-transform: uppercase; margin-left: .5rem; vertical-align: middle; }
+.ws-notice { background: var(--gold-dim); border: 1px solid rgba(247,147,26,.55); border-left-width: 4px; border-radius: 9px; padding: 1rem 1.2rem; margin: 0 0 1rem; font-size: .92rem; color: var(--text); line-height: 1.65; }
+.ws-notice a { color: var(--gold); font-weight: 700; }
+.ws-btc-pay { display: inline-block; background: var(--gold); color: #000; font-family: var(--mono); font-size: .82rem; font-weight: 700; padding: .85rem 1.5rem; border-radius: 8px; text-decoration: none; }
+.ws-btc-pay:hover { opacity: .88; }
+.ws-field-note { font-family: var(--mono); font-size: .62rem; color: var(--text2); line-height: 1.55; }
+.ws-blocked { font-family: var(--mono); font-size: .72rem; color: var(--red); line-height: 1.6; margin-bottom: 1rem; }
+.faq-list { display: flex; flex-direction: column; gap: .6rem; margin-top: 1.2rem; }
+.faq-item { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; }
+.faq-item summary { cursor: pointer; list-style: none; padding: .9rem 1.2rem; font-family: var(--sans); font-weight: 600; font-size: .95rem; color: var(--text); display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; font-family: var(--mono); color: var(--gold); font-size: 1.1rem; flex-shrink: 0; }
+.faq-item[open] summary::after { content: '\2212'; }
+.faq-item[open] { border-color: rgba(247,147,26,.35); }
+.faq-item p { padding: 0 1.2rem 1rem; font-size: .88rem; color: var(--text2); line-height: 1.7; }
+
+/* ── MODULO FINALE ── */
+.q-label { font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--text); line-height: 1.45; margin-bottom: .3rem; display: block; }
+.q-num { font-family: var(--mono); color: var(--gold); font-size: .75rem; margin-right: .5rem; }
+.q-opt { font-family: var(--mono); font-size: .62rem; color: var(--text2); font-weight: 400; margin-left: .4rem; }
+.q-hint { font-family: var(--mono); font-size: .62rem; color: var(--text2); line-height: 1.6; display: block; margin-bottom: .7rem; }
+.q-block { margin-bottom: 1.6rem; }
+.q-block:last-child { margin-bottom: 0; }
+.scale-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin-top: .6rem; }
+.scale-row label { display: flex; align-items: center; justify-content: center; padding: .8rem 0; border-radius: 8px; border: 1px solid var(--border); background: var(--bg3); cursor: pointer; font-family: var(--mono); font-size: 1rem; color: var(--text); }
+.scale-row label:has(input:checked) { border-color: var(--gold); background: var(--gold-dim2); color: var(--gold); font-weight: 700; }
+.scale-row input { position: absolute; opacity: 0; pointer-events: none; }
+.scale-legend { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .58rem; color: var(--text2); margin-top: .4rem; }
+.opt-list { display: flex; flex-direction: column; gap: .5rem; margin-top: .6rem; }
+.opt-list .radio-option { padding: .75rem .9rem; }
+.opt-list .radio-option input[type="checkbox"] { accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; margin-top: .15rem; }
+.sub-fields { margin-top: .8rem; padding-left: 1rem; border-left: 2px solid rgba(247,147,26,.4); }
+.thanks { background: var(--gold-dim2); border: 1px solid rgba(247,147,26,.4); border-radius: 12px; padding: 2rem 1.8rem; }
+.thanks h2 { font-family: var(--serif); font-size: 1.6rem; color: var(--text); margin-bottom: .6rem; }
+.thanks p { font-size: .95rem; color: var(--text2); line-height: 1.7; }
+.intro-p { font-size: 1.05rem; color: var(--text2); line-height: 1.7; max-width: 600px; font-weight: 300; }
+@media (max-width: 520px) { .scale-row label { padding: .7rem 0; } .form-block { padding: 1.3rem 1.1rem; } }
+</style>
+</head>
+<body>
+
+<div id="reading-bar"></div>
+<button class="theme-btn" onclick="toggleTheme()" id="theme-btn">&#9788; Chiaro</button>
+
+<nav class="site-nav">
+  <a href="index.html" class="nav-home-btn">&#8592; Home</a>
+  <a class="nav-logo" href="index.html">&#8383; Bitcoin Report School</a>
+  <span class="nav-cat">// percorso Bitcoin &middot; modulo finale</span>
+</nav>
+
+<header class="hero">
+  <div class="hero-eyebrow">// primo ciclo &middot; Bitcoin Report Italia &times; Bitcoin Campus</div>
+  <h1>Com&rsquo;&egrave; andata? E adesso?</h1>
+  <p class="intro-p">Due minuti per aiutarci a migliorare e a capire su cosa vorresti andare avanti. Non chiediamo saldi n&eacute; dati sensibili.</p>
+</header>
+
+<div class="outer">
+
+  <div id="fb-wrap">
+  <form id="fb-form" class="ws-form" novalidate>
+
+    <!-- Il percorso -->
+    <div class="form-block">
+      <div class="form-block-title">Il percorso</div>
+
+      <div class="q-block">
+        <span class="q-label"><span class="q-num">1</span>Quanto ti &egrave; stato utile il percorso?<span class="q-opt">(da 1 a 5)</span></span>
+        <div class="scale-row" role="radiogroup" aria-label="Utilit&agrave; da 1 a 5">
+          <label><input type="radio" name="usefulness" value="1">1</label>
+          <label><input type="radio" name="usefulness" value="2">2</label>
+          <label><input type="radio" name="usefulness" value="3">3</label>
+          <label><input type="radio" name="usefulness" value="4">4</label>
+          <label><input type="radio" name="usefulness" value="5">5</label>
+        </div>
+        <div class="scale-legend"><span>1 = per niente</span><span>5 = moltissimo</span></div>
+      </div>
+
+      <div class="q-block">
+        <span class="q-label"><span class="q-num">2</span>Qual &egrave; stato il workshop pi&ugrave; utile per te?</span>
+        <div class="opt-list">
+          <label class="radio-option"><input type="radio" name="bestWorkshop" value="Perch&#233; Bitcoin"><span class="radio-label">Perch&#233; Bitcoin</span></label>
+          <label class="radio-option"><input type="radio" name="bestWorkshop" value="Il tuo primo acquisto"><span class="radio-label">Il tuo primo acquisto</span></label>
+          <label class="radio-option"><input type="radio" name="bestWorkshop" value="Dal wallet alla custodia"><span class="radio-label">Dal wallet alla custodia</span></label>
+          <label class="radio-option"><input type="radio" name="bestWorkshop" value="Come funziona Bitcoin"><span class="radio-label">Come funziona Bitcoin</span></label>
+          <label class="radio-option"><input type="radio" name="bestWorkshop" value="Gestire il tuo wallet"><span class="radio-label">Gestire il tuo wallet</span></label>
+          <label class="radio-option"><input type="radio" name="bestWorkshop" value="Lightning: ricevere e spendere"><span class="radio-label">Lightning: ricevere e spendere</span></label>
+          <label class="radio-option"><input type="radio" name="bestWorkshop" value="Acquisti P2P e swap"><span class="radio-label">Acquisti P2P e swap</span></label>
+          <label class="radio-option"><input type="radio" name="bestWorkshop" value="Il tuo percorso di sovranit&#224;"><span class="radio-label">Il tuo percorso di sovranit&#224;</span></label>
+          <label class="radio-option"><input type="radio" name="bestWorkshop" value="L'esercitazione pratica"><span class="radio-label">L'esercitazione pratica</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <label class="q-label" for="fb-change"><span class="q-num">3</span>Cosa cambieresti?<span class="q-opt">(facoltativa)</span></label>
+        <textarea class="field-input field-textarea" id="fb-change" name="changeText" maxlength="2000" rows="4"></textarea>
+      </div>
+    </div>
+
+    <!-- Le testimonianze -->
+    <div class="form-block">
+      <div class="form-block-title">Le testimonianze</div>
+
+      <div class="q-block">
+        <label class="q-label" for="fb-learned"><span class="q-num">4</span>In una o due frasi: cosa sai fare oggi che prima del percorso non sapevi fare?</label>
+        <textarea class="field-input field-textarea" id="fb-learned" name="learnedText" maxlength="2000" rows="4"></textarea>
+      </div>
+
+      <div class="q-block">
+        <label class="q-label" for="fb-recommend"><span class="q-num">5</span>A chi consiglieresti questo percorso, e perch&eacute;?<span class="q-opt">(facoltativa)</span></label>
+        <textarea class="field-input field-textarea" id="fb-recommend" name="recommendText" maxlength="2000" rows="4"></textarea>
+      </div>
+
+      <div class="q-block">
+        <span class="q-label"><span class="q-num">6</span>Possiamo pubblicare le tue risposte alle domande 4 e 5? <span class="required">*</span></span>
+        <div class="opt-list">
+          <label class="radio-option"><input type="radio" name="publishConsent" value="SI_NOME"><span class="radio-label">S&igrave;, con il mio nome</span></label>
+          <label class="radio-option"><input type="radio" name="publishConsent" value="SI_ANONIMO"><span class="radio-label">S&igrave;, in forma anonima</span></label>
+          <label class="radio-option"><input type="radio" name="publishConsent" value="NO"><span class="radio-label">No</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Andare avanti -->
+    <div class="form-block">
+      <div class="form-block-title">Andare avanti</div>
+
+      <div class="q-block">
+        <span class="q-label"><span class="q-num">7</span>Su quali temi vorresti andare avanti?<span class="q-opt">(puoi sceglierne pi&ugrave; di uno)</span></span>
+        <div class="opt-list">
+          <label class="radio-option"><input type="checkbox" name="topics" value="Hardware wallet"><span class="radio-label">Hardware wallet</span></label>
+          <label class="radio-option"><input type="checkbox" name="topics" value="Passphrase"><span class="radio-label">Passphrase</span></label>
+          <label class="radio-option"><input type="checkbox" name="topics" value="Multisig"><span class="radio-label">Multisig</span></label>
+          <label class="radio-option"><input type="checkbox" name="topics" value="Nodo Bitcoin"><span class="radio-label">Nodo Bitcoin</span></label>
+          <label class="radio-option"><input type="checkbox" name="topics" value="Nodo Lightning"><span class="radio-label">Nodo Lightning</span></label>
+          <label class="radio-option"><input type="checkbox" name="topics" value="Privacy avanzata"><span class="radio-label">Privacy avanzata (coinjoin, payjoin, separazione dei fondi)</span></label>
+          <label class="radio-option"><input type="checkbox" name="topics" value="Acquisti P2P senza KYC"><span class="radio-label">Acquisti P2P senza KYC</span></label>
+          <label class="radio-option"><input type="checkbox" name="topics" value="Eredit&#224; e successione"><span class="radio-label">Eredit&#224; e successione dei bitcoin</span></label>
+          <label class="radio-option"><input type="checkbox" id="fb-other-cb"><span class="radio-label">Altro</span></label>
+        </div>
+        <div class="sub-fields" id="fb-other-wrap" hidden>
+          <input class="field-input" name="topicsOther" id="fb-other" maxlength="200" placeholder="Quale?" aria-label="Altro tema">
+        </div>
+      </div>
+
+      <div class="q-block">
+        <span class="q-label"><span class="q-num">8</span>Come preferiresti continuare?</span>
+        <div class="opt-list">
+          <label class="radio-option"><input type="radio" name="nextStep" value="Da solo"><span class="radio-label">Da solo, con le dispense e le risorse gratuite</span></label>
+          <label class="radio-option"><input type="radio" name="nextStep" value="Percorso di gruppo"><span class="radio-label">Con un percorso strutturato di gruppo</span></label>
+          <label class="radio-option"><input type="radio" name="nextStep" value="Su misura, uno a uno"><span class="radio-label">Con un accompagnamento su misura, uno a uno</span></label>
+          <label class="radio-option"><input type="radio" name="nextStep" value="Non ora"><span class="radio-label">Non ora</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <span class="q-label"><span class="q-num">9</span>Vuoi che ti ricontattiamo per parlarne?</span>
+        <div class="opt-list">
+          <label class="radio-option"><input type="radio" name="recontact" value="yes"><span class="radio-label">S&igrave;</span></label>
+          <label class="radio-option"><input type="radio" name="recontact" value="no"><span class="radio-label">No</span></label>
+        </div>
+        <div class="sub-fields" id="fb-contact-wrap" hidden>
+          <span class="q-hint">Lasciaci almeno uno dei due contatti.</span>
+          <label class="field-wrap">
+            <span class="field-label">Email</span>
+            <input class="field-input" type="email" name="contactEmail" id="fb-email" maxlength="254" autocomplete="email" placeholder="tua@email.com">
+          </label>
+          <label class="field-wrap">
+            <span class="field-label">Telegram</span>
+            <input class="field-input" name="contactTelegram" id="fb-telegram" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@nomeutente">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ultima cosa -->
+    <div class="form-block">
+      <div class="form-block-title">Ultima cosa</div>
+      <div class="q-block">
+        <label class="q-label" for="fb-referral"><span class="q-num">10</span>Conosci qualcuno a cui farebbe bene questo percorso?<span class="q-opt">(facoltativa)</span></label>
+        <textarea class="field-input field-textarea" id="fb-referral" name="referralText" maxlength="2000" rows="3"></textarea>
+        <span class="q-hint" id="fb-code-note" style="margin-top:.6rem;margin-bottom:0">Per chi arriva da te c&rsquo;&egrave; il codice PRIMOCICLO: 170 &euro; invece di 200 &euro;, fino al 23 dicembre.</span>
+      </div>
+    </div>
+
+    <!-- Honeypot -->
+    <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px">
+      <label>Sito web <input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <!-- Turnstile -->
+    <div class="form-block" style="padding:1.2rem 1.4rem">
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAEs9biWczLHHZj8V"></div>
+    </div>
+
+    <div>
+      <button type="submit" id="fb-submit" class="submit-btn">Invia le risposte</button>
+      <p id="fb-msg" class="ws-msg" role="status" aria-live="polite"></p>
+    </div>
+
+  </form>
+  </div>
+
+  <div class="thanks" id="fb-thanks" role="status" aria-live="polite" hidden>
+    <h2>Grazie!</h2>
+    <p>Le tue risposte sono arrivate. Ci aiutano a migliorare il percorso e a capire come andare avanti.</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 Bitcoin Report Italia &mdash; <a href="index.html">Home</a></p>
+</footer>
+
+<script>
+function toggleTheme() {
+  var t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('theme-btn').textContent = t === 'light' ? '\u263D Scuro' : '\u2600 Chiaro';
+}
+
+window.addEventListener('scroll', function () {
+  var scrolled = window.scrollY;
+  var total = document.body.scrollHeight - window.innerHeight;
+  var pct = total > 0 ? scrolled / total * 100 : 0;
+  document.getElementById('reading-bar').style.width = pct + '%';
+});
+
+(function () {
+  var API = 'https://bitcoin-report-gestione.vercel.app';
+  var form = document.getElementById('fb-form');
+  var msg = document.getElementById('fb-msg');
+  var btn = document.getElementById('fb-submit');
+
+  // Nota della domanda 10: giorno di scadenza dal file condiviso, se disponibile.
+  if (window.WS_CONFIG) {
+    var c = window.WS_CONFIG;
+    document.getElementById('fb-code-note').textContent =
+      'Per chi arriva da te c\u2019\u00e8 il codice ' + c.discountCode + ': ' + c.discountPrice +
+      ' \u20ac invece di ' + c.priceFull + ' \u20ac, fino al ' + c.discountDayLabel() + '.';
+  }
+
+  function val(name) {
+    var el = form.querySelector('[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function fail(t) { msg.textContent = t; msg.className = 'ws-msg err'; }
+
+  // "Altro" tema: mostra il campo di testo
+  var otherCb = document.getElementById('fb-other-cb');
+  var otherWrap = document.getElementById('fb-other-wrap');
+  otherCb.addEventListener('change', function () {
+    otherWrap.hidden = !otherCb.checked;
+    if (!otherCb.checked) document.getElementById('fb-other').value = '';
+  });
+
+  // Domanda 9: se S\u00ec mostra email e Telegram
+  var contactWrap = document.getElementById('fb-contact-wrap');
+  form.querySelectorAll('input[name="recontact"]').forEach(function (r) {
+    r.addEventListener('change', function () { contactWrap.hidden = val('recontact') !== 'yes'; });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.textContent = ''; msg.className = 'ws-msg';
+
+    if (!val('publishConsent')) { fail('Rispondi alla domanda 6: possiamo pubblicare le tue risposte?'); return; }
+    var recontact = val('recontact');
+    var email = document.getElementById('fb-email');
+    var tg = document.getElementById('fb-telegram').value.trim();
+    if (recontact === 'yes') {
+      if (!email.value.trim() && !tg) { fail('Per essere ricontattato lascia almeno la tua email o il tuo Telegram.'); return; }
+      if (email.value.trim() && !email.checkValidity()) { fail('Inserisci un indirizzo email valido.'); return; }
+    }
+
+    var topics = [];
+    form.querySelectorAll('input[name="topics"]:checked').forEach(function (t) { topics.push(t.value); });
+    var fd = new FormData(form);
+    var payload = {
+      kind: 'feedback-ciclo1',
+      usefulness: val('usefulness') ? Number(val('usefulness')) : null,
+      bestWorkshop: val('bestWorkshop'),
+      changeText: form.elements['changeText'].value,
+      learnedText: form.elements['learnedText'].value,
+      recommendText: form.elements['recommendText'].value,
+      publishConsent: val('publishConsent'),
+      topics: topics,
+      topicsOther: otherCb.checked ? form.elements['topicsOther'].value : '',
+      nextStep: val('nextStep'),
+      recontact: recontact === 'yes' ? true : (recontact === 'no' ? false : null),
+      contactEmail: recontact === 'yes' ? email.value : '',
+      contactTelegram: recontact === 'yes' ? tg : '',
+      referralText: form.elements['referralText'].value,
+      sito_web: form.elements['sito_web'].value,
+      'cf-turnstile-response': fd.get('cf-turnstile-response') || ''
+    };
+
+    btn.disabled = true;
+    fetch(API + '/api/public/workshop/feedback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json().then(function (b) { return { s: r.status, b: b }; }); })
+      .then(function (res) {
+        if (res.s === 200 && res.b.ok) {
+          document.getElementById('fb-wrap').hidden = true;
+          var th = document.getElementById('fb-thanks');
+          th.hidden = false;
+          th.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          fail(res.b.error || 'Errore. Riprova.');
+          if (window.turnstile) window.turnstile.reset();
+          btn.disabled = false;
+        }
+      })
+      .catch(function () { fail('Errore di rete. Riprova.'); btn.disabled = false; });
+  });
+})();
+</script>
+
+</body>
+</html>

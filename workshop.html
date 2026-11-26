@@ -288,7 +288,7 @@ footer a:hover { color: var(--gold); }
     <div class="section-eyebrow">// prezzo</div>
     <div class="ws-price-table">
       <div class="ws-price-row ws-price-highlight">
-        <span class="ws-price-label">Percorso completo (tutte e 8 le serate)<span class="ws-price-badge" id="ws-price-badge" hidden>Early bird</span></span>
+        <span class="ws-price-label">Percorso completo (tutte e 8 le serate)<span class="ws-price-badge" id="ws-price-badge" hidden></span></span>
         <span class="ws-price-value" id="ws-price-value">200&euro;</span>
       </div>
     </div>
@@ -316,6 +316,33 @@ footer a:hover { color: var(--gold); }
           <span class="field-label">Username Telegram <span style="font-size:.85em;opacity:.6">(facoltativo)</span></span>
           <input class="field-input" name="telegram" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@nomeutente">
           <span class="ws-field-note">Ci serve per aggiungerti al gruppo del percorso, dove condividiamo link e avvisi delle serate.</span>
+        </label>
+      </div>
+
+      <!-- Codice sconto e passaparola -->
+      <div class="form-block">
+        <div class="form-block-title">Codice sconto e passaparola</div>
+        <label class="field-wrap">
+          <span class="field-label">Codice sconto <span style="font-size:.85em;opacity:.6">(facoltativo)</span></span>
+          <input class="field-input" name="discountCode" id="ws-code" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="">
+          <span class="ws-field-note" id="ws-code-msg" aria-live="polite"></span>
+        </label>
+        <label class="field-wrap">
+          <span class="field-label">Chi ti ha consigliato il percorso? <span style="font-size:.85em;opacity:.6">(facoltativo)</span></span>
+          <input class="field-input" name="referrer" maxlength="200" autocomplete="off" placeholder="Nome di chi ti ha parlato del percorso">
+        </label>
+        <label class="field-wrap">
+          <span class="field-label">Come ci hai conosciuto? <span style="font-size:.85em;opacity:.6">(facoltativo)</span></span>
+          <select class="field-input" name="source">
+            <option value="">&mdash; Scegli &mdash;</option>
+            <option>Instagram</option>
+            <option>TikTok</option>
+            <option>YouTube</option>
+            <option>Telegram</option>
+            <option>Bitcoin Report Talk</option>
+            <option>Passaparola</option>
+            <option>Altro</option>
+          </select>
         </label>
       </div>
 
@@ -461,26 +488,44 @@ window.addEventListener('scroll', function () {
 
   // ── Prezzo: early bird fino alla scadenza condivisa (iscrizioni.js) ──
   function eur(n) { return n + '\u20ac'; }
+  var codeInput = document.getElementById('ws-code');
+  var codeMsg = document.getElementById('ws-code-msg');
   function renderPrice() {
+    var code = codeInput.value;
+    var status = cfg.codeStatus(code);
     var early = cfg.isEarlyBird();
+    var price = cfg.currentPrice(undefined, code);
     var valueEl = document.getElementById('ws-price-value');
     var noteEl = document.getElementById('ws-price-note');
     var badge = document.getElementById('ws-price-badge');
     if (early) {
-      valueEl.innerHTML = '<span class="ws-price-old">' + eur(cfg.priceFull) + '</span>' + eur(cfg.priceEarly);
+      valueEl.innerHTML = '<span class="ws-price-old">' + eur(cfg.priceFull) + '</span>' + eur(price);
       noteEl.textContent = 'Early bird: ' + eur(cfg.priceEarly) + ' fino a domenica 22 novembre 2026, ore 23:59. Dopo la scadenza il prezzo \u00e8 ' + eur(cfg.priceFull) + '.';
       noteEl.hidden = false;
+      badge.textContent = 'Early bird';
+      badge.hidden = false;
+    } else if (price < cfg.priceFull) {
+      valueEl.innerHTML = '<span class="ws-price-old">' + eur(cfg.priceFull) + '</span>' + eur(price);
+      noteEl.textContent = 'Codice ' + cfg.discountCode + ' applicato: ' + eur(price) + ' invece di ' + eur(cfg.priceFull) + '.';
+      noteEl.hidden = false;
+      badge.textContent = 'Codice sconto';
       badge.hidden = false;
     } else {
-      valueEl.textContent = eur(cfg.priceFull);
+      valueEl.textContent = eur(price);
       noteEl.hidden = true;
       badge.hidden = true;
     }
-    document.getElementById('ws-btc-pay').href = cfg.btcPayLink();
-    var total = eur(cfg.currentPrice());
+    codeMsg.textContent =
+      status === 'valid' ? 'Codice applicato: ' + eur(cfg.discountPrice) + ' invece di ' + eur(cfg.priceFull) :
+      status === 'expired' ? 'Codice scaduto' :
+      status === 'invalid' ? 'Codice non valido' : '';
+    codeMsg.style.color = status === 'valid' ? 'var(--green)' : (status === 'none' ? '' : 'var(--red)');
+    document.getElementById('ws-btc-pay').href = cfg.btcPayLink(undefined, code);
+    var total = eur(price);
     document.getElementById('ws-total-fiat').textContent = total;
     document.getElementById('ws-total-sats').textContent = total;
   }
+  codeInput.addEventListener('input', renderPrice);
   renderPrice();
   setInterval(renderPrice, 30000);
 
@@ -568,6 +613,7 @@ window.addEventListener('scroll', function () {
           form.querySelectorAll('input[name="workshopIds"]').forEach(function (i) { i.remove(); });
           form.reset();
           refreshPaymentUi();
+          renderPrice();
           if (window.turnstile) window.turnstile.reset();
           msg.innerHTML = 'Iscrizione ricevuta, verifichiamo il pagamento a mano e ti confermiamo.<br>Nel frattempo, scarica il documento di benvenuto: <a href="/downloads/benvenuto-workshop.pdf" download class="ws-success-pdf">&#128196; Scarica il PDF</a>';
           msg.className = 'ws-msg ok';
