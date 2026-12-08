@@ -590,7 +590,9 @@ window.addEventListener('scroll', function () {
       var cycle = (data.workshops || []).filter(function (w) {
         return new Date(w.date).getTime() >= start;
       });
-      if (cycle.length !== cfg.expectedWorkshops) {
+      // Dopo l'inizio del ciclo le serate gia' passate non sono piu' nell'elenco:
+      // chi si iscrive in corsa viene iscritto alle serate rimaste.
+      if (cycle.length === 0 || cycle.length > cfg.expectedWorkshops) {
         block('Il calendario non \u00e8 ancora completo: riprova tra poco o scrivimi su Telegram a @KZ_Mik.');
         return;
       }
