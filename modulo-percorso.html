@@ -487,7 +487,11 @@ window.addEventListener('scroll', function () {
           btn.disabled = false;
         }
       })
-      .catch(function () { fail('Errore di rete. Riprova.'); btn.disabled = false; });
+      .catch(function () {
+        fail('Errore di rete. Riprova.');
+        if (window.turnstile) window.turnstile.reset(); // serve un token nuovo per riprovare
+        btn.disabled = false;
+      });
   });
 })();
 </script>
