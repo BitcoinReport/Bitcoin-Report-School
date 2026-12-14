@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Percorso Bitcoin per principianti &mdash; Iscrizioni &mdash; Bitcoin Report School</title>
-<meta name="description" content="Percorso Bitcoin per principianti di Bitcoin Report Italia e Bitcoin Campus: 8 serate su Zoom dal 3 dicembre 2026. Iscrizioni aperte, early bird fino al 22 novembre.">
+<meta name="description" content="Percorso Bitcoin per principianti di Bitcoin Report Italia e Bitcoin Campus: 8 serate su Zoom dal 3 dicembre 2026. Iscrizioni aperte.">
 <meta name="author" content="Mike &mdash; Bitcoin Report Italia">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://bitcoinreportschool.com/workshop.html">
@@ -424,7 +424,7 @@ footer a:hover { color: var(--gold); }
       <div class="form-block">
         <label class="field-wrap">
           <span class="field-label">Prova di pagamento <span class="required" id="ws-proof-star">*</span></span>
-          <span class="field-hint" id="ws-proof-hint">Immagine o PDF &mdash; max 8 MB. Ricevuta del bonifico o screenshot della transazione.</span>
+          <span class="field-hint" id="ws-proof-hint">Immagine o PDF (PDF max 4 MB; le foto grandi vengono ridotte in automatico). Ricevuta del bonifico o screenshot della transazione.</span>
           <input class="field-input field-file" type="file" name="paymentProof" id="ws-proof" accept="image/*,application/pdf">
         </label>
       </div>
@@ -560,8 +560,8 @@ window.addEventListener('scroll', function () {
     var sats = m === 'SATS';
     document.getElementById('ws-proof-star').hidden = sats;
     document.getElementById('ws-proof-hint').textContent = sats
-      ? 'Facoltativa se scrivi il numero della fattura o il txid nelle note. Immagine o PDF \u2014 max 8 MB.'
-      : 'Immagine o PDF \u2014 max 8 MB. Ricevuta del bonifico o screenshot della transazione.';
+      ? 'Facoltativa se scrivi il numero della fattura o il txid nelle note. Immagine o PDF (PDF max 4 MB; le foto grandi vengono ridotte in automatico).'
+      : 'Immagine o PDF (PDF max 4 MB; le foto grandi vengono ridotte in automatico). Ricevuta del bonifico o screenshot della transazione.';
     document.getElementById('ws-notes-label').innerHTML = sats
       ? 'Note (qui puoi incollare il numero della fattura o il txid se non alleghi uno screenshot)'
       : 'Note <span style="font-size:.85em;opacity:.6">(facoltative)</span>';
@@ -578,8 +578,21 @@ window.addEventListener('scroll', function () {
       form.appendChild(i);
     });
   }
+  // Errori dopo un possibile pagamento: avvisa di non pagare due volte.
+  function showWithHelp(el, text) {
+    el.textContent = text + ' Se hai gi\u00e0 pagato, NON pagare di nuovo: scrivimi su Telegram ';
+    var a = document.createElement('a');
+    a.href = 'https://t.me/KZ_Mik';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = '@KZ_Mik';
+    a.style.color = 'inherit';
+    a.style.textDecoration = 'underline';
+    el.appendChild(a);
+    el.appendChild(document.createTextNode(' e mandami la ricevuta.'));
+  }
   function block(text) {
-    blocked.textContent = text;
+    showWithHelp(blocked, text);
     blocked.hidden = false;
     btn.disabled = true;
   }
@@ -593,17 +606,73 @@ window.addEventListener('scroll', function () {
       // Dopo l'inizio del ciclo le serate gia' passate non sono piu' nell'elenco:
       // chi si iscrive in corsa viene iscritto alle serate rimaste.
       if (cycle.length === 0 || cycle.length > cfg.expectedWorkshops) {
-        block('Il calendario non \u00e8 ancora completo: riprova tra poco o scrivimi su Telegram a @KZ_Mik.');
+        block('Il calendario non \u00e8 ancora completo: riprova tra poco.');
         return;
       }
       addIds(cycle.map(function (w) { return w.id; }));
       calendarReady = true;
     })
     .catch(function () {
-      block('Non riesco a caricare il calendario. Riprova o scrivimi su Telegram a @KZ_Mik.');
+      block('Non riesco a caricare il calendario: ricarica la pagina.');
     });
 
   function fail(text) { msg.textContent = text; msg.className = 'ws-msg err'; }
+  function failWithHelp(text) { showWithHelp(msg, text); msg.className = 'ws-msg err'; }
+
+  // ── Ricevuta: il server rifiuta richieste oltre 4,5 MB, quindi il file deve stare entro 4 MB ──
+  var MAX_PROOF = 4000000;
+  var SHRINK_OVER = 1500000; // sotto questa soglia il file parte cosi' com'e'
+
+  // Ridisegna la foto come JPEG piu' piccolo; null se il browser non ci riesce.
+  function shrinkImage(file) {
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      var steps = [[2000, 0.85], [1600, 0.8], [1200, 0.75]];
+      function done(blob) { URL.revokeObjectURL(url); resolve(blob); }
+      function attempt(i) {
+        try {
+          var scale = Math.min(1, steps[i][0] / Math.max(img.width, img.height));
+          var canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff'; // le trasparenze diventerebbero nere nel JPEG
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob(function (blob) {
+            if (blob && blob.size <= MAX_PROOF) done(blob);
+            else if (i + 1 < steps.length) attempt(i + 1);
+            else done(null);
+          }, 'image/jpeg', steps[i][1]);
+        } catch (err) { done(null); }
+      }
+      img.onload = function () { attempt(0); };
+      img.onerror = function () { done(null); };
+      img.src = url;
+    });
+  }
+  function isImage(file) { return file.type.indexOf('image/') === 0; }
+  // Il file da inviare, oppure null se resta troppo grande.
+  function prepareProof(file) {
+    var original = file.size <= MAX_PROOF ? file : null;
+    if (!isImage(file) || file.size <= SHRINK_OVER) return Promise.resolve(original);
+    return shrinkImage(file).then(function (blob) {
+      return blob && blob.size < file.size ? blob : original;
+    });
+  }
+  function failTooBig(file) {
+    failWithHelp(isImage(file)
+      ? 'Non riesco a ridurre questa immagine sotto i 4 MB: allega uno screenshot della ricevuta.'
+      : 'Il file supera il limite di 4 MB: allega uno screenshot o una foto della ricevuta.');
+  }
+  // Avviso subito per i file che non si possono ridurre (PDF).
+  proof.addEventListener('change', function () {
+    msg.textContent = '';
+    msg.className = 'ws-msg';
+    var file = proof.files && proof.files[0];
+    if (file && !isImage(file) && file.size > MAX_PROOF) failTooBig(file);
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -627,29 +696,49 @@ window.addEventListener('scroll', function () {
     }
 
     btn.disabled = true;
-    fetch(API + '/api/public/workshop/signup', { method: 'POST', body: new FormData(form) })
-      .then(function (r) { return r.json().then(function (b) { return { s: r.status, b: b }; }); })
-      .then(function (res) {
-        if (res.s === 200 && res.b.ok) {
-          form.querySelectorAll('input[name="workshopIds"]').forEach(function (i) { i.remove(); });
-          form.reset();
-          refreshPaymentUi();
-          renderPrice();
-          if (window.turnstile) window.turnstile.reset();
-          msg.innerHTML = 'Iscrizione ricevuta, verifichiamo il pagamento a mano e ti confermiamo.<br>Nel frattempo, scarica il documento di benvenuto: <a href="/downloads/benvenuto-workshop.pdf" download class="ws-success-pdf">&#128196; Scarica il PDF</a>';
-          msg.className = 'ws-msg ok';
-          calendarReady = false; // evita un secondo invio identico senza ricaricare
-          btn.disabled = true;
-          btn.textContent = 'Iscrizione inviata';
-        } else {
-          fail(res.b.error || 'Errore. Riprova.');
-          btn.disabled = false;
-        }
-      })
-      .catch(function () {
-        fail('Errore di rete. Riprova.');
-        btn.disabled = false;
-      });
+    var file = hasFile ? proof.files[0] : null;
+    msg.textContent = 'Invio in corso\u2026';
+
+    // Se l'invio non riesce serve un token anti-bot nuovo per riprovare.
+    function sendFailed(text) {
+      failWithHelp(text);
+      btn.disabled = false;
+      if (window.turnstile) window.turnstile.reset();
+    }
+
+    (file ? prepareProof(file) : Promise.resolve(null)).then(function (ready) {
+      if (file && !ready) { failTooBig(file); btn.disabled = false; return; }
+      var body = new FormData(form);
+      if (ready && ready !== file) body.set('paymentProof', ready, 'ricevuta.jpg');
+      return fetch(API + '/api/public/workshop/signup', { method: 'POST', body: body })
+        .then(function (r) {
+          return r.text().then(function (t) {
+            var b = {};
+            try { b = JSON.parse(t) || {}; } catch (err) {}
+            return { s: r.status, b: b };
+          });
+        })
+        .then(function (res) {
+          if (res.s === 200 && res.b.ok) {
+            form.querySelectorAll('input[name="workshopIds"]').forEach(function (i) { i.remove(); });
+            form.reset();
+            refreshPaymentUi();
+            renderPrice();
+            if (window.turnstile) window.turnstile.reset();
+            msg.innerHTML = 'Iscrizione ricevuta, verifichiamo il pagamento a mano e ti confermiamo.<br>Nel frattempo, scarica il documento di benvenuto: <a href="/downloads/benvenuto-workshop.pdf" download class="ws-success-pdf">&#128196; Scarica il PDF</a>';
+            msg.className = 'ws-msg ok';
+            calendarReady = false; // evita un secondo invio identico senza ricaricare
+            btn.disabled = true;
+            btn.textContent = 'Iscrizione inviata';
+          } else {
+            sendFailed(res.b.error || (res.s === 413
+              ? 'Il file allegato \u00e8 troppo grande.'
+              : 'L\u2019iscrizione non \u00e8 stata confermata (errore ' + res.s + ').'));
+          }
+        });
+    }).catch(function () {
+      sendFailed('Non ho ricevuto conferma dell\u2019invio: controlla la connessione.');
+    });
   });
 })();
 </script>

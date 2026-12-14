@@ -17,7 +17,6 @@
     // link early bird fino alla scadenza, link prezzo pieno dopo.
     btcPayEarly: 'https://pos.btcpayserver.it/apps/2cbez9ZCV1ocAe73xzMpkbBbG3fF/pos',
     btcPayFull: 'https://pos.btcpayserver.it/apps/4XzwDVx7FNtmjQ227FK9DLmEkiNs/pos',
-    startLabel: '3 dicembre',
     // Codice sconto (case-insensitive): prezzo scontato fino alla scadenza.
     // Il link BTCPay per il prezzo scontato e' btcPayEarly (la fattura da 170 euro).
     discountCode: 'PRIMOCICLO',
@@ -65,7 +64,7 @@
   };
 
   cfg.bannerTitle = function (now) {
-    var t = 'Percorso Bitcoin dal ' + cfg.startLabel;
+    var t = 'Percorso Bitcoin in corso, puoi ancora iscriverti';
     if (cfg.isEarlyBird(now)) {
       t += ' \u00b7 Early bird ' + cfg.priceEarly + ' \u20ac fino al ' + cfg.deadlineDayLabel();
     }

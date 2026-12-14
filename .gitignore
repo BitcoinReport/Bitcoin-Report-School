@@ -1,0 +1,22 @@
+# Sistema ed editor
+.DS_Store
+
+# Configurazione locale
+.claude/
+.env
+.env.*
+*.local
+
+# Script e prove solo per il mio computer
+serve.py
+_t/
+
+# Dati personali: elenchi, pagamenti, ricevute
+*.csv
+*.xlsx
+ricevute/
+
+# Immagini e cartelle di lavoro
+Screenshot*
+QR POS*
+File Video PizzaDay/
