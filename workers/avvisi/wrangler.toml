@@ -1,0 +1,49 @@
+name = "avvisi"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Il Worker risponde SOLO a questi indirizzi. Il resto del sito resta su GitHub Pages.
+# Le route scattano solo se il record DNS del dominio è "proxied" (nuvola arancione).
+routes = [
+  { pattern = "bitcoinreportschool.com/avvisami", zone_name = "bitcoinreportschool.com" },
+  { pattern = "bitcoinreportschool.com/avvisami/*", zone_name = "bitcoinreportschool.com" },
+  { pattern = "bitcoinreportschool.com/difesa", zone_name = "bitcoinreportschool.com" },
+  { pattern = "bitcoinreportschool.com/difesa/*", zone_name = "bitcoinreportschool.com" },
+  { pattern = "bitcoinreportschool.com/api/avvisi/*", zone_name = "bitcoinreportschool.com" },
+  { pattern = "bitcoinreportschool.com/admin/avvisi", zone_name = "bitcoinreportschool.com" },
+  { pattern = "bitcoinreportschool.com/admin/avvisi/*", zone_name = "bitcoinreportschool.com" },
+  # DA ATTIVARE PER ULTIMA, quando /avvisami è stata provata online (vedi README, punto 9):
+  # { pattern = "bitcoinreportschool.com/workshop.html", zone_name = "bitcoinreportschool.com" },
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "avvisi"
+database_id = "SOSTITUISCI-CON-L-ID-DI-wrangler-d1-create"
+
+# Font serviti dal nostro dominio (/avvisami/fonts/...)
+[assets]
+directory = "./assets"
+binding = "ASSETS"
+run_worker_first = true
+
+# 5 iscrizioni al minuto per indirizzo (la chiave è un hash, l'IP non viene salvato)
+[[ratelimits]]
+name = "RL_SUBSCRIBE"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+[triggers]
+crons = ["15 0 * * *"]   # pulizia e aggregazione notturna (00:15 UTC)
+
+[vars]
+CONSENT_VERSION = "2026-12-v2"
+TELEGRAM_URL = ""                       # link del canale Telegram degli avvisi; vuoto = niente bottone
+WELCOME_EMAIL = "off"                   # la mail di benvenuto è spenta: vedi README
+MAIL_FROM = ""                          # solo se si attiva la mail: un indirizzo del dominio
+MAIL_REPLY_TO = "bitcoinreportschool@proton.me"
+CONTACT_EMAIL = "bitcoinreportschool@proton.me"
+SITE_ORIGIN = "https://bitcoinreportschool.com"
+
+# Segreti (wrangler secret put): EXPORT_TOKEN, FORM_KEY, UNSUB_KEY, ACCESS_AUD, ACCESS_TEAM_DOMAIN
