@@ -2,15 +2,16 @@
 
 const enc = new TextEncoder();
 
+// L'ordine è quello del menu: la voce DIFESA sta in fondo, non deve essere la prima che si legge.
 export const SOURCE_MENU = [
-  "Commento DIFESA",
+  "Passaparola",
   "Reel o post",
   "Link in bio",
   "Sito Bitcoin Report School",
   "Live YouTube",
   "Telegram",
   "Rete di Michele Gandolfi",
-  "Passaparola",
+  "Ho scritto DIFESA nei commenti",
   "Altro",
 ];
 
@@ -61,10 +62,10 @@ export function cleanSource(v) {
 }
 
 /** Voce del menu da preselezionare per un certo parametro (stringa vuota = nessuna). */
-export function menuForSource(param, page) {
+export function menuForSource(param) {
   if (!param) return "";
   if (MENU_BY_PARAM[param]) return MENU_BY_PARAM[param];
-  return page === "difesa" ? "Commento DIFESA" : "Reel o post";
+  return "Reel o post";
 }
 
 export function validEmail(e) {

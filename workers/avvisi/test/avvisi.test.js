@@ -46,14 +46,14 @@ beforeEach(async () => {
 
 describe("iscrizione", () => {
   it("da /difesa: tag AVVISI e DIFESA, signups con param e menu separati, token valido", async () => {
-    const r = await sub({ page: "difesa", s: "r07", menu: "Commento DIFESA" });
+    const r = await sub({ page: "difesa", s: "r07", menu: "Ho scritto DIFESA nei commenti" });
     const j = await r.json();
     expect(r.status).toBe(200);
     expect(j.ok).toBe(true);
     const c = await one("SELECT * FROM contacts WHERE email = 'mario@example.com'");
     expect(JSON.parse(c.tags)).toEqual(["AVVISI", "DIFESA"]);
     const s = await one("SELECT * FROM signups WHERE contact_id = ?", c.id);
-    expect(s).toMatchObject({ page: "difesa", source_param: "r07", source_menu: "Commento DIFESA", consent_version: "2026-12-v2", is_new_contact: 1 });
+    expect(s).toMatchObject({ page: "difesa", source_param: "r07", source_menu: "Ho scritto DIFESA nei commenti", consent_version: "2026-12-v2", is_new_contact: 1 });
     expect(c.welcome_status).toBe("off");
     // il token del secondo passaggio funziona
     const p = await post("/api/avvisi/profile", { token: j.token, skip: "1" });
@@ -71,7 +71,7 @@ describe("iscrizione", () => {
 
   it("stessa email di nuovo: risposta identica, tag non duplicato, nuova riga, nessun errore", async () => {
     const a = await (await sub()).json();
-    const b = await sub({ page: "difesa", menu: "Commento DIFESA" });
+    const b = await sub({ page: "difesa", menu: "Ho scritto DIFESA nei commenti" });
     const bj = await b.json();
     expect(b.status).toBe(200);
     expect(Object.keys(bj).sort()).toEqual(Object.keys(a).sort());
@@ -158,7 +158,7 @@ describe("secondo passaggio", () => {
   const profile = (token, f) => post("/api/avvisi/profile", { token, ...f });
 
   it("gli interessi ricalcolano i tag; DIFESA non sparisce a chi è entrato da /difesa", async () => {
-    const t1 = await start({ page: "difesa", menu: "Commento DIFESA" });
+    const t1 = await start({ page: "difesa", menu: "Ho scritto DIFESA nei commenti" });
     await profile(t1, { interessi: ["privacy", "wallet", "altro"], interessi_altro: "VPN", livello: "basi", modalita: "live", frase: "Proteggere i miei genitori" });
     const c = await one("SELECT tags FROM contacts");
     expect(JSON.parse(c.tags)).toEqual(["AVVISI", "DIFESA", "BITCOIN", "PRIVACY", "ALTRO"]);
@@ -232,7 +232,7 @@ describe("secondo passaggio", () => {
 describe("pagine e fonti", () => {
   const selected = (t) => (t.match(/<option selected>([^<]*)<\/option>/) || [])[1] || null;
   it("precompilazione del menu", async () => {
-    expect(selected(await (await get("/difesa?s=r07")).text())).toBe("Commento DIFESA");
+    expect(selected(await (await get("/difesa?s=r07")).text())).toBe("Reel o post");
     expect(selected(await (await get("/avvisami?s=r07")).text())).toBe("Reel o post");
     expect(selected(await (await get("/avvisami?s=bio")).text())).toBe("Link in bio");
     expect(selected(await (await get("/difesa?s=bio")).text())).toBe("Link in bio");
@@ -385,6 +385,23 @@ describe("disiscrizione", () => {
     expect(p.status).toBe(200);
     expect((await one("SELECT unsubscribed_at FROM contacts")).unsubscribed_at).not.toBeNull();
   });
+  it("dopo la disiscrizione resta solo l'indirizzo, e ci si può riscrivere", async () => {
+    const tk = (await (await sub({ page: "difesa", s: "r07", menu: "Ho scritto DIFESA nei commenti" })).json()).token;
+    await post("/api/avvisi/profile", { page: "difesa", token: tk, livello: "basi", frase: "prova" });
+    expect((await one("SELECT COUNT(*) AS n FROM profiles")).n).toBe(1);
+    const c = await one("SELECT unsubscribe_token_enc FROM contacts");
+    await call(`/avvisami/esci?t=${await decryptText(env.UNSUB_KEY, c.unsubscribe_token_enc)}`, { method: "POST" });
+    for (const t of ["profiles", "signups", "step2_tokens"]) {
+      expect((await one(`SELECT COUNT(*) AS n FROM ${t}`)).n).toBe(0);
+    }
+    expect((await one("SELECT tags FROM contacts")).tags).toBe("[]");
+    // Il vecchio gettone del secondo passaggio non può più riscrivere risposte.
+    await post("/api/avvisi/profile", { page: "difesa", token: tk, livello: "basi" });
+    expect((await one("SELECT COUNT(*) AS n FROM profiles")).n).toBe(0);
+    await sub();
+    expect((await one("SELECT unsubscribed_at FROM contacts")).unsubscribed_at).toBeNull();
+    expect((await one("SELECT COUNT(*) AS n FROM signups")).n).toBe(1);
+  });
   it("token sconosciuto: nessun effetto", async () => {
     await token();
     await call("/avvisami/esci?t=sbagliato", { method: "POST" });
@@ -406,13 +423,13 @@ describe("export per il gestionale", () => {
     expect((await exp({ authorization: "Basic test-export-token" })).status).toBe(401);
   });
   it("con token: contatti, profilo, link di disiscrizione, filtro since", async () => {
-    const tk = (await (await sub({ page: "difesa", s: "r07", menu: "Commento DIFESA" })).json()).token;
+    const tk = (await (await sub({ page: "difesa", s: "r07", menu: "Ho scritto DIFESA nei commenti" })).json()).token;
     await post("/api/avvisi/profile", { token: tk, interessi: ["sicurezza"], preoccupazioni: ["truffe"], livello: "zero", frase: "ciao" });
     const r = await exp({ authorization: "Bearer test-export-token" });
     const j = await r.json();
     expect(j.contacts).toHaveLength(1);
     const c = j.contacts[0];
-    expect(c).toMatchObject({ email: "mario@example.com", tags: ["AVVISI", "DIFESA"], page: "difesa", source_param: "r07", source_menu: "Commento DIFESA", consent_version: "2026-12-v2", unsubscribed_at: null });
+    expect(c).toMatchObject({ email: "mario@example.com", tags: ["AVVISI", "DIFESA"], page: "difesa", source_param: "r07", source_menu: "Ho scritto DIFESA nei commenti", consent_version: "2026-12-v2", unsubscribed_at: null });
     expect(c.profile).toMatchObject({ interessi: ["sicurezza"], preoccupazioni: ["truffe"], livello: "zero", frase: "ciao" });
     expect(c.unsubscribe_url).toMatch(/^https:\/\/bitcoinreportschool\.com\/avvisami\/esci\?t=[\w-]+$/);
     expect(c.updated_at).toBeTruthy();
@@ -459,7 +476,7 @@ describe("pannello", () => {
     const admin = (path, token, init = {}) => call(path, { ...init, headers: { "cf-access-jwt-assertion": token, ...(init.headers || {}) } });
 
     it("firma valida: pagina, CSV e salvataggio impostazioni", async () => {
-      await sub({ page: "difesa", s: "r07", menu: "Commento DIFESA" });
+      await sub({ page: "difesa", s: "r07", menu: "Ho scritto DIFESA nei commenti" });
       await get("/difesa?s=r07");
       const r = await admin("/admin/avvisi", jwt.ok);
       expect(r.status).toBe(200);

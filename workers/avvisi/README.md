@@ -38,14 +38,14 @@ Se il sito risponde anche su `www.`, aggiungi in `wrangler.toml` le stesse route
 6. `TELEGRAM_URL` in `wrangler.toml`: il link del canale Telegram degli avvisi (es. `https://t.me/nome-canale`). Finché il canale non esiste lascialo vuoto: il bottone non compare. Non usare `t.me/BitcoinReportChannel` (avvisi del talk) né `t.me/KZ_Mik`.
 7. Controlla che l'informativa (`/avvisami/privacy`, file `src/privacy.js`) sia il testo che hai approvato. La parte "Perché" è stata allargata a tutti gli eventi: rileggila. `CONSENT_VERSION` in `wrangler.toml` deve coincidere con la versione scritta in fondo all'informativa.
 8. `npx wrangler deploy`.
-9. **Prova online** (con la route `/workshop.html` ancora spenta): apri `https://bitcoinreportschool.com/difesa?s=test` e `/avvisami?s=test`, iscriviti con una tua email, completa o salta il secondo passaggio, guarda il pannello (`/admin/avvisi`) e l'export. Poi scrivi a mano la prima mail a quell'indirizzo per vedere se arriva in posta in arrivo e non in spam. **Solo dopo**, togli il commento alla route `/workshop.html` in `wrangler.toml` e rifai `npx wrangler deploy`.
+9. **Prova online** (prima volta fatta il 25/12/2026, poi la route `/workshop.html` è stata attivata): apri `https://bitcoinreportschool.com/difesa?s=test` e `/avvisami?s=test`, iscriviti con una tua email, completa o salta il secondo passaggio, guarda il pannello (`/admin/avvisi`) e l'export. Poi scrivi a mano la prima mail a quell'indirizzo per vedere se arriva in posta in arrivo e non in spam. **Solo dopo**, togli il commento alla route `/workshop.html` in `wrangler.toml` e rifai `npx wrangler deploy`.
 10. Link per i reel: `https://bitcoinreportschool.com/difesa?s=r01`, `r02`, … (tieni un elenco codice → reel). Per bio, live e resto: `https://bitcoinreportschool.com/avvisami?s=bio` (anche `live`, `telegram`, `michele`, `sito`).
 
 Dopo il deploy riuscito aggiungi `https://bitcoinreportschool.com/avvisami` a `sitemap.xml` del sito.
 
 ## Come funziona la fonte
 
-`?s=<codice>` viene ripulito (minuscolo, solo `a-z 0-9 _ -`, max 40). Si salva il codice grezzo (`source_param`) e, a parte, la voce scelta nel menu (`source_menu`): l'utente può cambiare il menu, il codice no. I codici `bio`, `live`, `telegram`, `michele`, `sito` preselezionano la voce corrispondente; qualsiasi altro codice preseleziona "Commento DIFESA" su `/difesa` e "Reel o post" su `/avvisami`.
+`?s=<codice>` viene ripulito (minuscolo, solo `a-z 0-9 _ -`, max 40). Si salva il codice grezzo (`source_param`) e, a parte, la voce scelta nel menu (`source_menu`): l'utente può cambiare il menu, il codice no. I codici `bio`, `live`, `telegram`, `michele`, `sito` preselezionano la voce corrispondente; qualsiasi altro codice preseleziona "Reel o post". Senza codice non c'è nulla di preselezionato. La voce "Ho scritto DIFESA nei commenti" sta in fondo al menu.
 
 Le visite si contano lato server, senza cookie: un codice anonimo (hash di IP + browser + un sale che cambia ogni giorno e si cancella la notte dopo). Bot, anteprime link (`facebookexternalhit`, WhatsApp…) e precaricamenti non contano. Ogni notte (00:15 UTC) il cron aggrega i giorni chiusi in `visits_daily` e cancella i dati grezzi.
 
@@ -53,6 +53,7 @@ Le visite si contano lato server, senza cookie: un codice anonimo (hash di IP + 
 
 - L'utente risponde "ESCI": nel pannello c'è il campo "Disiscrivi un indirizzo".
 - Ogni contatto ha un link personale (`avvisami/esci?t=…`) nella colonna `link_disiscrizione` del CSV e in `unsubscribe_url` dell'export. La pagina chiede conferma (un clic sul link non disiscrive), poi un POST disiscrive.
+- Alla disiscrizione resta solo l'indirizzo (con le date): tag, fonte, consenso e risposte vengono cancellati.
 - Chi si iscrive di nuovo con lo stesso indirizzo torna attivo (ha appena dato un nuovo consenso).
 
 ## Export per il gestionale

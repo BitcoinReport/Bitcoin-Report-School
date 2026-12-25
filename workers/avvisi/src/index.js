@@ -47,7 +47,7 @@ function pageResponse(env, page, req, extra = {}) {
   const source = cleanSource(url.searchParams.get("s"));
   const n = nonce();
   return makeT0(env).then((t0) =>
-    html(renderPage(env, { page, nonce: n, t0, source, menu: menuForSource(source, page), step: "1", ...extra }), n),
+    html(renderPage(env, { page, nonce: n, t0, source, menu: menuForSource(source), step: "1", ...extra }), n),
   );
 }
 

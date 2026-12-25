@@ -11,8 +11,8 @@ routes = [
   { pattern = "bitcoinreportschool.com/difesa*", zone_name = "bitcoinreportschool.com" },
   { pattern = "bitcoinreportschool.com/api/avvisi/*", zone_name = "bitcoinreportschool.com" },
   { pattern = "bitcoinreportschool.com/admin/avvisi*", zone_name = "bitcoinreportschool.com" },
-  # DA ATTIVARE PER ULTIMA, quando /avvisami è stata provata online (vedi README, punto 9):
-  # { pattern = "bitcoinreportschool.com/workshop.html*", zone_name = "bitcoinreportschool.com" },
+  # La vecchia pagina workshop reindirizza a /avvisami (per annullare: commenta e rifai il deploy).
+  { pattern = "bitcoinreportschool.com/workshop.html*", zone_name = "bitcoinreportschool.com" },
 ]
 
 [[d1_databases]]

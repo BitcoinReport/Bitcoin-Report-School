@@ -150,7 +150,16 @@ export async function contactFromUnsubToken(env, token) {
 }
 export async function unsubscribeById(env, id) {
   const now = new Date().toISOString();
-  await env.DB.prepare("UPDATE contacts SET unsubscribed_at = COALESCE(unsubscribed_at, ?), updated_at = ? WHERE id = ?").bind(now, now, id).run();
+  // L'informativa: dopo la disiscrizione si tiene solo l'indirizzo, per non scrivere più.
+  // Il token del link resta, così la pagina di uscita continua a rispondere.
+  await env.DB.batch([
+    env.DB.prepare(
+      "UPDATE contacts SET unsubscribed_at = COALESCE(unsubscribed_at, ?), updated_at = ?, tags = '[]', welcome_status = NULL, welcome_error = NULL WHERE id = ?",
+    ).bind(now, now, id),
+    env.DB.prepare("DELETE FROM profiles WHERE contact_id = ?").bind(id),
+    env.DB.prepare("DELETE FROM signups WHERE contact_id = ?").bind(id),
+    env.DB.prepare("DELETE FROM step2_tokens WHERE contact_id = ?").bind(id),
+  ]);
 }
 export async function unsubscribeByEmail(env, email) {
   const c = await env.DB.prepare("SELECT id FROM contacts WHERE email = ?").bind(email).first();
