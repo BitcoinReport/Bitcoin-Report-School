@@ -6,21 +6,19 @@ compatibility_flags = ["nodejs_compat"]
 # Il Worker risponde SOLO a questi indirizzi. Il resto del sito resta su GitHub Pages.
 # Le route scattano solo se il record DNS del dominio è "proxied" (nuvola arancione).
 routes = [
-  { pattern = "bitcoinreportschool.com/avvisami", zone_name = "bitcoinreportschool.com" },
-  { pattern = "bitcoinreportschool.com/avvisami/*", zone_name = "bitcoinreportschool.com" },
-  { pattern = "bitcoinreportschool.com/difesa", zone_name = "bitcoinreportschool.com" },
-  { pattern = "bitcoinreportschool.com/difesa/*", zone_name = "bitcoinreportschool.com" },
+  # L'asterisco finale serve: senza, i link con "?s=..." non arrivano al Worker.
+  { pattern = "bitcoinreportschool.com/avvisami*", zone_name = "bitcoinreportschool.com" },
+  { pattern = "bitcoinreportschool.com/difesa*", zone_name = "bitcoinreportschool.com" },
   { pattern = "bitcoinreportschool.com/api/avvisi/*", zone_name = "bitcoinreportschool.com" },
-  { pattern = "bitcoinreportschool.com/admin/avvisi", zone_name = "bitcoinreportschool.com" },
-  { pattern = "bitcoinreportschool.com/admin/avvisi/*", zone_name = "bitcoinreportschool.com" },
+  { pattern = "bitcoinreportschool.com/admin/avvisi*", zone_name = "bitcoinreportschool.com" },
   # DA ATTIVARE PER ULTIMA, quando /avvisami è stata provata online (vedi README, punto 9):
-  # { pattern = "bitcoinreportschool.com/workshop.html", zone_name = "bitcoinreportschool.com" },
+  # { pattern = "bitcoinreportschool.com/workshop.html*", zone_name = "bitcoinreportschool.com" },
 ]
 
 [[d1_databases]]
 binding = "DB"
 database_name = "avvisi"
-database_id = "SOSTITUISCI-CON-L-ID-DI-wrangler-d1-create"
+database_id = "94782a5e-086c-4da9-aa9a-e73122ec77c5"
 
 # Font serviti dal nostro dominio (/avvisami/fonts/...)
 [assets]
