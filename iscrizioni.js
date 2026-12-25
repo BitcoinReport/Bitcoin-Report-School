@@ -63,12 +63,9 @@
     }).format(new Date(cfg.discountDeadline));
   };
 
-  cfg.bannerTitle = function (now) {
-    var t = 'Percorso Bitcoin in corso, puoi ancora iscriverti';
-    if (cfg.isEarlyBird(now)) {
-      t += ' \u00b7 Early bird ' + cfg.priceEarly + ' \u20ac fino al ' + cfg.deadlineDayLabel();
-    }
-    return t;
+  // Iscrizioni chiuse: il banner porta alla lista avvisi.
+  cfg.bannerTitle = function () {
+    return 'Percorsi, workshop ed eventi dal vivo: ti avviso quando ce n\u2019\u00e8 uno nuovo';
   };
 
   window.WS_CONFIG = cfg;
@@ -87,8 +84,7 @@
     '@media(max-width:700px){.workshop-banner{padding:0.8rem 1rem}.workshop-banner-title{font-size:0.82rem}}';
   document.head.appendChild(st);
 
-  // Banner: l'HTML statico mostra la versione "dopo la scadenza";
-  // prima della scadenza il testo viene completato con l'early bird.
+  // Banner: stesso testo dell'HTML statico.
   function updateBanners() {
     var els = document.querySelectorAll('.workshop-banner-title');
     for (var i = 0; i < els.length; i++) els[i].textContent = cfg.bannerTitle();

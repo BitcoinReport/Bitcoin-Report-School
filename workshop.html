@@ -3,16 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Percorso Bitcoin per principianti &mdash; Iscrizioni &mdash; Bitcoin Report School</title>
-<meta name="description" content="Percorso Bitcoin per principianti di Bitcoin Report Italia e Bitcoin Campus: 8 serate su Zoom dal 3 dicembre 2026. Iscrizioni aperte.">
+<title>Workshop ed eventi dal vivo &mdash; Bitcoin Report School</title>
+<meta name="description" content="Percorsi, workshop ed eventi dal vivo di Bitcoin Report School su Bitcoin, sicurezza digitale e privacy. Le iscrizioni al percorso in corso sono chiuse: chiedi di essere avvisato.">
 <meta name="author" content="Mike &mdash; Bitcoin Report Italia">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bitcoinreportschool.com/workshop.html">
+<meta property="og:title" content="Workshop ed eventi dal vivo">
+<meta property="og:description" content="Iscrizioni chiuse per il percorso in corso. Chiedi di essere avvisato per le prossime cose.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bitcoinreportschool.com/workshop.html">
+<meta property="og:image" content="https://bitcoinreportschool.com/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="iscrizioni.js"></script>
 <style>
 :root {
   --bg: #07080a;
@@ -56,11 +59,11 @@ body { background: var(--bg); color: var(--text); font-family: var(--sans); tran
 
 .nav-home-btn { font-family: var(--mono); font-size: 0.72rem; color: var(--text2); text-decoration: none; padding: 0.3rem 0.7rem; border: 1px solid var(--border); border-radius: 5px; letter-spacing: 0.05em; transition: color 0.2s, border-color 0.2s; white-space: nowrap; flex-shrink: 0; }
 .nav-home-btn:hover { color: var(--gold); border-color: var(--gold); }
-.site-nav { border-bottom: 1px solid var(--border); padding: .85rem 2rem; display: flex; align-items: center; justify-content: space-between; background: var(--bg); position: sticky; top: 0; z-index: 800; gap: 1rem; }
+.site-nav { border-bottom: 1px solid var(--border); padding: .85rem 8rem .85rem 2rem; display: flex; align-items: center; justify-content: space-between; background: var(--bg); position: sticky; top: 0; z-index: 800; gap: 1rem; }
 .nav-logo { font-family: var(--mono); font-size: .82rem; color: var(--gold); text-decoration: none; letter-spacing: .08em; }
 .nav-cat { font-family: var(--mono); font-size: .6rem; color: var(--text2); }
 
-.hero { padding: 4rem 2rem 2.5rem; max-width: 860px; margin: 0 auto; }
+.hero { padding: 3rem 2rem 1.8rem; max-width: 920px; margin: 0 auto; }
 .hero-eyebrow { font-family: var(--mono); font-size: .62rem; color: var(--gold); letter-spacing: .2em; text-transform: uppercase; margin-bottom: 1.2rem; opacity: .85; }
 .hero h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: var(--text); line-height: 1.12; margin-bottom: .7rem; }
 .hero-subtitle { font-size: 1.05rem; color: var(--text2); line-height: 1.7; margin-bottom: 1.4rem; max-width: 580px; font-weight: 300; }
@@ -71,7 +74,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--sans); tran
 .section-eyebrow { font-family: var(--mono); font-size: .55rem; color: var(--text2); text-transform: uppercase; letter-spacing: .18em; margin-bottom: 1.2rem; padding-bottom: .5rem; border-bottom: 1px solid var(--border); }
 
 /* ── PDF BANNER ── */
-.pdf-banner { display: flex; align-items: center; gap: 1rem; background: var(--bg2); border: 1px solid rgba(247,147,26,.2); border-radius: 10px; padding: 1rem 1.4rem; margin-top: 2.5rem; text-decoration: none; transition: border-color .2s, background .2s; }
+.pdf-banner { display: flex; align-items: center; gap: 1rem; background: var(--bg2); border: 1px solid rgba(247,147,26,.2); border-radius: 10px; padding: 1rem 1.4rem; text-decoration: none; transition: border-color .2s, background .2s; }
 .pdf-banner:hover { border-color: var(--gold); background: var(--bg3); }
 .pdf-icon { font-size: 1.6rem; flex-shrink: 0; }
 .pdf-text-wrap { display: flex; flex-direction: column; gap: .15rem; }
@@ -81,117 +84,15 @@ body { background: var(--bg); color: var(--text); font-family: var(--sans); tran
 .pdf-arrow { margin-left: auto; font-family: var(--mono); font-size: .75rem; color: var(--gold); flex-shrink: 0; white-space: nowrap; }
 @media(max-width: 560px) { .pdf-banner { flex-wrap: wrap; } .pdf-arrow { margin-left: 0; } }
 
-/* ── PREZZI ── */
-.ws-price-table { display: flex; flex-direction: column; gap: .5rem; margin-top: 1.2rem; }
-.ws-price-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: .8rem 1.1rem; }
-.ws-price-row.ws-price-highlight { border-color: rgba(247,147,26,.4); background: var(--gold-dim2); }
-.ws-price-label { font-size: .88rem; color: var(--text); }
-.ws-price-value { font-family: var(--mono); font-weight: 700; color: var(--gold); font-size: .95rem; white-space: nowrap; }
-.ws-earlybird-note { font-family: var(--mono); font-size: .72rem; color: var(--gold); margin-top: .9rem; line-height: 1.6; }
-
-/* ── TOTALE DA PAGARE (vicino alle istruzioni di pagamento) ── */
-.ws-total-box { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; background: var(--gold-dim2); border: 1px solid rgba(247,147,26,.35); border-radius: 8px; padding: .85rem 1.1rem; margin-bottom: 1rem; }
-.ws-total-label { font-family: var(--mono); font-size: .68rem; color: var(--text2); text-transform: uppercase; letter-spacing: .08em; }
-.ws-total-value { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; color: var(--gold); text-align: right; }
-
-/* ── CALENDAR (solo descrittivo, non cliccabile) ── */
-.ws-calendar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
-.ws-date-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; }
-.ws-date-num { font-family: var(--mono); font-size: .52rem; color: var(--gold); opacity: .7; text-transform: uppercase; letter-spacing: .15em; margin-bottom: .4rem; }
-.ws-date-topic { font-family: var(--sans); font-weight: 700; font-size: .95rem; color: var(--text); margin-bottom: .35rem; line-height: 1.3; }
-.ws-date-when { font-family: var(--mono); font-size: .65rem; color: var(--text2); margin-bottom: .3rem; }
-.ws-date-desc { font-size: .78rem; color: var(--text2); line-height: 1.55; margin-top: .4rem; }
-.ws-calendar-empty { font-family: var(--mono); font-size: .8rem; color: var(--text2); padding: 1rem 0; }
-
-/* ── FORM ── */
-.ws-form-outer { margin-top: 3.5rem; }
-.ws-form { display: flex; flex-direction: column; gap: 0; }
-.form-block { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem 1.8rem; margin-bottom: 1rem; }
-.form-block-title { font-family: var(--mono); font-size: .62rem; color: var(--gold); text-transform: uppercase; letter-spacing: .14em; margin-bottom: 1.2rem; opacity: .9; }
-.required { color: var(--red); margin-left: .1rem; }
-
-/* ── FIELDS ── */
-.field-wrap { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
-.field-wrap:last-child { margin-bottom: 0; }
-.field-label { font-family: var(--mono); font-size: .68rem; color: var(--text2); letter-spacing: .04em; }
-.field-hint { font-family: var(--mono); font-size: .6rem; color: var(--text2); }
-.field-input { background: var(--bg3); border: 1px solid var(--border2); border-radius: 7px; padding: .65rem .9rem; font-family: var(--sans); font-size: .9rem; color: var(--text); width: 100%; transition: border-color .2s; outline: none; }
-.field-input:focus { border-color: var(--gold); }
-.field-input::placeholder { color: var(--text3); }
-.field-textarea { resize: vertical; min-height: 70px; }
-.field-file { padding: .5rem .7rem; cursor: pointer; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
-@media(max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
-
-/* ── WORKSHOP CHECKBOXES ── */
-.ws-select-all-label { display: flex; align-items: center; gap: .7rem; font-family: var(--mono); font-size: .72rem; color: var(--gold); cursor: pointer; margin-bottom: 1rem; padding-bottom: .8rem; border-bottom: 1px solid var(--border); }
-.ws-select-all-label input { accent-color: var(--gold); width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
-.ws-list { display: flex; flex-direction: column; gap: .5rem; }
-.ws-check-label { display: flex; align-items: flex-start; gap: .7rem; font-family: var(--sans); font-size: .88rem; color: var(--text); cursor: pointer; padding: .65rem .8rem; border-radius: 7px; border: 1px solid var(--border); background: var(--bg3); transition: border-color .15s, background .15s; }
-.ws-check-label:hover { border-color: rgba(247,147,26,.3); }
-.ws-check-label input { accent-color: var(--gold); width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; margin-top: .15rem; }
-.ws-check-label.checked { border-color: rgba(247,147,26,.4); background: var(--gold-dim2); }
-.ws-check-date { font-family: var(--mono); font-size: .62rem; color: var(--text2); margin-top: .2rem; display: block; }
-.ws-check-desc { font-size: .78rem; color: var(--text2); margin-top: .2rem; display: block; line-height: 1.5; }
-.ws-list-empty { font-family: var(--mono); font-size: .8rem; color: var(--text2); padding: .5rem 0; }
-
-/* ── RADIO BUTTONS ── */
-.radio-group { display: flex; flex-direction: column; gap: .7rem; margin-bottom: 1.2rem; }
-.radio-option { display: flex; align-items: flex-start; gap: .9rem; padding: .9rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg3); cursor: pointer; transition: border-color .15s, background .15s; }
-.radio-option:has(input:checked) { border-color: var(--gold); background: var(--gold-dim2); }
-.radio-option input[type="radio"] { accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; margin-top: .15rem; }
-.radio-label { font-family: var(--sans); font-size: .92rem; color: var(--text); font-weight: 500; }
-
-/* ── PAYMENT DETAIL ── */
-.payment-detail { border-top: 1px solid var(--border); padding-top: 1.2rem; margin-top: .2rem; }
-.payment-detail-title { font-family: var(--mono); font-size: .58rem; color: var(--text2); text-transform: uppercase; letter-spacing: .14em; margin-bottom: .9rem; }
-.iban-box { background: var(--bg3); border: 1px solid var(--border2); border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: .9rem; }
-.iban-row { display: flex; align-items: flex-start; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--border); }
-.iban-row:last-child { border-bottom: none; padding-bottom: 0; }
-.iban-label { font-family: var(--mono); font-size: .6rem; color: var(--text2); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; min-width: 6.5rem; padding-top: .05rem; }
-.iban-value { font-family: var(--mono); font-size: .8rem; color: var(--text); word-break: break-all; }
-.payment-note { font-family: var(--mono); font-size: .68rem; color: var(--text2); margin-top: .8rem; line-height: 1.65; }
-.iban-copy { font-size: .95rem; font-weight: 700; letter-spacing: .04em; word-break: break-all; user-select: all; -webkit-user-select: all; cursor: text; }
-.ws-causale { background: var(--gold-dim); border: 2px solid var(--gold); border-left-width: 6px; border-radius: 10px; padding: 1.1rem 1.2rem; margin: 0 0 1rem; color: var(--text); }
-.ws-causale-main { font-family: var(--sans); font-size: 1.12rem; font-weight: 800; line-height: 1.45; margin: 0; }
-.ws-causale-main .ws-causale-tag { color: var(--gold); letter-spacing: .04em; }
-[data-theme="light"] .ws-causale-main .ws-causale-tag { color: #b45309; }
-.ws-causale-sub { font-family: var(--sans); font-size: .95rem; font-weight: 700; line-height: 1.5; margin: .55rem 0 0; }
-.ws-causale-reminder { font-family: var(--sans); font-size: .95rem; font-weight: 700; color: var(--text); background: var(--gold-dim); border: 2px solid var(--gold); border-radius: 8px; padding: .7rem 1rem; margin: 0 0 1rem; line-height: 1.45; }
-.ws-causale-reminder[hidden] { display: none; }
-@media (max-width: 600px) {
-  .ws-causale-main { font-size: 1.05rem; } .ws-causale { padding: 1rem; }
-  .iban-row { flex-direction: column; gap: .25rem; }
-  .iban-value { word-break: normal; overflow-wrap: anywhere; }
-}
-
 /* ── SUBMIT ── */
 .submit-btn { width: 100%; background: var(--gold); color: #000; font-family: var(--mono); font-size: .82rem; font-weight: 700; padding: 1rem 1.5rem; border-radius: 8px; border: none; cursor: pointer; letter-spacing: .06em; text-transform: uppercase; transition: opacity .2s, transform .15s; }
 .submit-btn:hover { opacity: .88; transform: translateY(-1px); }
 .submit-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-.ws-msg { font-family: var(--mono); font-size: .72rem; margin-top: .9rem; line-height: 1.6; min-height: 1.2rem; }
-.ws-msg.ok { color: var(--green); }
-.ws-msg.err { color: var(--red); }
-.ws-success-pdf { display: inline-flex; align-items: center; gap: .4rem; margin-top: .5rem; padding: .4rem .8rem; border: 1px solid var(--gold); border-radius: 6px; color: var(--gold); text-decoration: none; font-family: var(--mono); font-size: .72rem; transition: background .2s, color .2s; }
-.ws-success-pdf:hover { background: var(--gold); color: var(--bg); }
-
 footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-family: var(--mono); font-size: .65rem; color: var(--text2); }
 footer a { color: var(--text2); text-decoration: none; }
 footer a:hover { color: var(--gold); }
 
-/* ── CICLO 2: programma, prezzi, avvisi, FAQ ── */
-.ws-extra-row { grid-column: 1 / -1; border: 1px dashed var(--border2); border-radius: 10px; padding: .8rem 1.3rem; font-size: .8rem; color: var(--text2); line-height: 1.55; background: transparent; }
-.ws-extra-row strong { color: var(--text); font-weight: 600; }
-.ws-extra-row .ws-date-num { margin-bottom: .2rem; }
-.ws-price-old { text-decoration: line-through; color: var(--text2); font-weight: 400; margin-right: .6rem; }
-.ws-price-note { font-family: var(--mono); font-size: .66rem; color: var(--text2); margin-top: .3rem; line-height: 1.6; }
-.ws-price-badge { display: inline-block; font-family: var(--mono); font-size: .55rem; color: #000; background: var(--gold); border-radius: 20px; padding: .12rem .55rem; letter-spacing: .06em; text-transform: uppercase; margin-left: .5rem; vertical-align: middle; }
-.ws-notice { background: var(--gold-dim); border: 1px solid rgba(247,147,26,.55); border-left-width: 4px; border-radius: 9px; padding: 1rem 1.2rem; margin: 0 0 1rem; font-size: .92rem; color: var(--text); line-height: 1.65; }
-.ws-notice a { color: var(--gold); font-weight: 700; }
-.ws-btc-pay { display: inline-block; background: var(--gold); color: #000; font-family: var(--mono); font-size: .82rem; font-weight: 700; padding: .85rem 1.5rem; border-radius: 8px; text-decoration: none; }
-.ws-btc-pay:hover { opacity: .88; }
-.ws-field-note { font-family: var(--mono); font-size: .62rem; color: var(--text2); line-height: 1.55; }
-.ws-blocked { font-family: var(--mono); font-size: .72rem; color: var(--red); line-height: 1.6; margin-bottom: 1rem; }
+/* ── FAQ ── */
 .faq-list { display: flex; flex-direction: column; gap: .6rem; margin-top: 1.2rem; }
 .faq-item { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; }
 .faq-item summary { cursor: pointer; list-style: none; padding: .9rem 1.2rem; font-family: var(--sans); font-weight: 600; font-size: .95rem; color: var(--text); display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
@@ -200,6 +101,34 @@ footer a:hover { color: var(--gold); }
 .faq-item[open] summary::after { content: '\2212'; }
 .faq-item[open] { border-color: rgba(247,147,26,.35); }
 .faq-item p { padding: 0 1.2rem 1rem; font-size: .88rem; color: var(--text2); line-height: 1.7; }
+
+/* ── LISTA AVVISI ── */
+.ws-box-text { font-size: .95rem; color: var(--text2); line-height: 1.7; margin-bottom: 1.2rem; }
+.ws-box-btn { display: block; text-align: center; text-decoration: none; }
+.ws-box-note { font-size: .8rem; color: var(--text2); line-height: 1.65; margin-top: 1rem; overflow-wrap: anywhere; }
+.faq-item a { color: var(--gold); }
+.ws-block { margin-top: 3rem; }
+.ws-interest-box { background: var(--bg2); border: 1px solid rgba(247,147,26,.45); border-radius: 14px; padding: 1.8rem 2rem; max-width: 680px; scroll-margin-top: 5rem; }
+.ws-interest-title { font-family: var(--serif); font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 700; color: var(--text); line-height: 1.25; margin-bottom: 1.2rem; }
+
+/* ── NEL FRATTEMPO ── */
+.ws-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.ws-link { display: block; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; text-decoration: none; transition: border-color .2s; }
+.ws-link:hover { border-color: var(--gold); }
+.ws-link strong { display: block; font-size: .98rem; font-weight: 600; color: var(--text); margin-bottom: .3rem; }
+.ws-link span { font-size: .84rem; color: var(--text2); line-height: 1.55; }
+.ws-social { margin-top: 1.2rem; font-size: .88rem; color: var(--text2); line-height: 1.8; }
+.ws-social a { color: var(--gold); }
+.ws-program { padding: 0 1.2rem 1.1rem 2.6rem; font-size: .88rem; color: var(--text2); line-height: 1.65; }
+.ws-program li { margin-bottom: .45rem; }
+.ws-program strong { color: var(--text); font-weight: 600; }
+@media(max-width: 560px) {
+  .hero { padding: 2rem 1.2rem 1.4rem; }
+  .outer { padding: 0 1.2rem 5rem; }
+  .ws-interest-box { padding: 1.4rem 1.2rem; }
+  .site-nav { padding: .85rem 6.8rem .85rem 1.2rem; }
+  .nav-cat { display: none; }
+}
 </style>
 </head>
 <body>
@@ -210,264 +139,66 @@ footer a:hover { color: var(--gold); }
 <nav class="site-nav">
   <a href="index.html" class="nav-home-btn">&#8592; Home</a>
   <a class="nav-logo" href="index.html">&#8383; Bitcoin Report School</a>
-  <span class="nav-cat">// percorso Bitcoin &middot; iscrizioni</span>
+  <span class="nav-cat">// workshop &middot; prossimi eventi</span>
 </nav>
 
 <header class="hero">
-  <div class="hero-eyebrow">// secondo ciclo &middot; Bitcoin Report Italia &times; Bitcoin Campus</div>
-  <h1>Percorso Bitcoin per principianti</h1>
-  <p class="hero-subtitle">Otto serate su Zoom, il gioved&igrave; alle 20:30, a partire dal 3 dicembre 2026. Dopo ogni serata ricevi la registrazione e la dispensa in PDF.</p>
-  <div class="hero-meta">
-    <span>&#9997; Mike &mdash; Bitcoin Report Italia &times; Bitcoin Campus</span>
-    <span>&#128337; Iscrizioni aperte</span>
-  </div>
+  <div class="hero-eyebrow">// iscrizioni chiuse &middot; percorso in corso</div>
+  <h1>Le iscrizioni sono chiuse. Per le prossime cose ti avviso io.</h1>
+  <p class="hero-subtitle">Il percorso Bitcoin &egrave; gi&agrave; partito. Preparo altri percorsi, workshop ed eventi dal vivo su Bitcoin, sicurezza digitale e privacy: qui sotto puoi chiedermi di avvisarti.</p>
 </header>
 
 <div class="outer">
 
-  <!-- PDF download -->
-  <a href="/downloads/benvenuto-workshop.pdf" download class="pdf-banner">
-    <div class="pdf-icon">&#128196;</div>
-    <div class="pdf-text-wrap">
-      <span class="pdf-badge">In omaggio &middot; PDF gratuito</span>
-      <span class="pdf-title">Il Contesto Che Nessuno Ti D&agrave;</span>
-      <span class="pdf-subtitle">Cosa sapere sulla moneta prima ancora di sapere cos&rsquo;&egrave; Bitcoin: dal baratto che non &egrave; mai esistito a Roma, Weimar e i cypherpunk. 8 pagine da leggere prima della prima lezione, aperto a tutti.</span>
-    </div>
-    <span class="pdf-arrow">&#8595; Scarica gratis</span>
-  </a>
-
-  <!-- Programma -->
-  <div style="margin-top:3rem">
-    <div class="section-eyebrow">// programma &middot; tutte le serate alle 20:30, su Zoom</div>
-    <div id="ws-calendar" class="ws-calendar-grid">
-      <div class="ws-date-card">
-        <div class="ws-date-num">Workshop 01</div>
-        <div class="ws-date-topic">Perch&#233; Bitcoin</div>
-        <div class="ws-date-when">Gioved&#236; 3 dicembre 2026 &middot; 20:30 &middot; Zoom</div>
-        <div class="ws-date-desc">Storia della moneta, il problema fiat, e perch&#233; Bitcoin &#232; una risposta concreta &#8212; non un investimento.</div>
-      </div>
-      <div class="ws-date-card">
-        <div class="ws-date-num">Workshop 02</div>
-        <div class="ws-date-topic">Il tuo primo acquisto</div>
-        <div class="ws-date-when">Gioved&#236; 10 dicembre 2026 &middot; 20:30 &middot; Zoom</div>
-        <div class="ws-date-desc">Impari a comprare i tuoi primi sats in modo consapevole, evitando gli errori pi&#249; comuni dei principianti.</div>
-      </div>
-      <div class="ws-date-card">
-        <div class="ws-date-num">Workshop 03</div>
-        <div class="ws-date-topic">Il tuo wallet: Sparrow e seed phrase</div>
-        <div class="ws-date-when">Gioved&#236; 17 dicembre 2026 &middot; 20:30 &middot; Zoom</div>
-        <div class="ws-date-desc">Sparrow, seed phrase, primo trasferimento: i tuoi Bitcoin passano davvero nelle tue mani.</div>
-      </div>
-      <div class="ws-extra-row">
-        <div class="ws-date-num">Durante le feste</div>
-        <strong>Esercitazione pratica</strong> &mdash; in una data da concordare con gli iscritti: recupero del wallet e firma di un messaggio.<br>
-        <strong>Pausa</strong> il 24 e il 31 dicembre.
-      </div>
-      <div class="ws-date-card">
-        <div class="ws-date-num">Workshop 04</div>
-        <div class="ws-date-topic">Bitcoin dalle basi</div>
-        <div class="ws-date-when">Gioved&#236; 7 gennaio 2027 &middot; 20:30 &middot; Zoom</div>
-        <div class="ws-date-desc">Blockchain, transazioni, mining: la teoria spiegata usando quello che hai appena fatto tu stesso.</div>
-      </div>
-      <div class="ws-date-card">
-        <div class="ws-date-num">Workshop 05</div>
-        <div class="ws-date-topic">Importare un wallet e gestirlo</div>
-        <div class="ws-date-when">Gioved&#236; 14 gennaio 2027 &middot; 20:30 &middot; Zoom</div>
-        <div class="ws-date-desc">Ripristino, wallet watch-only, primi passi di gestione avanzata.</div>
-      </div>
-      <div class="ws-date-card">
-        <div class="ws-date-num">Workshop 06</div>
-        <div class="ws-date-topic">Lightning: ricevere e spendere</div>
-        <div class="ws-date-when">Gioved&#236; 21 gennaio 2027 &middot; 20:30 &middot; Zoom</div>
-        <div class="ws-date-desc">I pagamenti istantanei di Bitcoin, spiegati e messi in pratica dal vivo.</div>
-      </div>
-      <div class="ws-date-card">
-        <div class="ws-date-num">Workshop 07</div>
-        <div class="ws-date-topic">Acquisti P2P e swap</div>
-        <div class="ws-date-when">Gioved&#236; 28 gennaio 2027 &middot; 20:30 &middot; Zoom</div>
-        <div class="ws-date-desc">Usare Bitcoin senza intermediari, in pratica.</div>
-      </div>
-      <div class="ws-date-card">
-        <div class="ws-date-num">Workshop 08</div>
-        <div class="ws-date-topic">Il tuo percorso di sovranit&#224;</div>
-        <div class="ws-date-when">Gioved&#236; 4 febbraio 2027 &middot; 20:30 &middot; Zoom</div>
-        <div class="ws-date-desc">Sintesi del percorso e i prossimi passi, su misura per te.</div>
-      </div>
-    </div>
+  <!-- Avvisi: finche' la pagina /avvisami non e' attiva si passa dalla mail -->
+  <div class="ws-interest-box" id="avvisami">
+    <h2 class="ws-interest-title">Vuoi sapere quando c&rsquo;&egrave; qualcosa di nuovo?</h2>
+    <p class="ws-box-text">Premi il pulsante e invia la mail gi&agrave; pronta: ti aggiungo alla lista e ti scrivo solo quando c&rsquo;&egrave; una data.</p>
+    <a class="submit-btn ws-box-btn" href="mailto:bitcoinreportschool@proton.me?subject=Avvisami&amp;body=Voglio%20ricevere%20via%20email%20gli%20avvisi%20su%20percorsi%2C%20workshop%20ed%20eventi%20di%20Bitcoin%20Report%20School.%0A%0AMi%20interessa%3A%20">Avvisami via email</a>
+    <p class="ws-box-note">Non si apre? Scrivi &ldquo;Avvisami&rdquo; a bitcoinreportschool@proton.me. Uso il tuo indirizzo solo per questi avvisi. Per uscire rispondi &ldquo;ESCI&rdquo;.</p>
   </div>
 
-  <!-- Prezzo -->
-  <div style="margin-top:3rem">
-    <div class="section-eyebrow">// prezzo</div>
-    <div class="ws-price-table">
-      <div class="ws-price-row ws-price-highlight">
-        <span class="ws-price-label">Percorso completo (tutte e 8 le serate)<span class="ws-price-badge" id="ws-price-badge" hidden></span></span>
-        <span class="ws-price-value" id="ws-price-value">200&euro;</span>
+  <!-- Nel frattempo -->
+  <div class="ws-block">
+    <div class="section-eyebrow">// nel frattempo, gratis</div>
+    <a href="/downloads/benvenuto-workshop.pdf" download class="pdf-banner" style="margin-bottom:1rem">
+      <div class="pdf-icon">&#128196;</div>
+      <div class="pdf-text-wrap">
+        <span class="pdf-title">Il Contesto Che Nessuno Ti D&agrave;</span>
+        <span class="pdf-subtitle">Cosa sapere sulla moneta prima ancora di sapere cos&rsquo;&egrave; Bitcoin: dal baratto che non &egrave; mai esistito a Roma, Weimar e i cypherpunk. PDF di 8 pagine.</span>
       </div>
+      <span class="pdf-arrow">&#8595; Scarica</span>
+    </a>
+    <div class="ws-links">
+      <a class="ws-link" href="avvicinarsi-bitcoin.html"><strong>Parti da zero</strong><span>Come avvicinarsi a Bitcoin senza farsi del male: gli errori pi&ugrave; comuni e come evitarli.</span></a>
+      <a class="ws-link" href="liberta-dal-potere.html"><strong>Capisci il perch&eacute;</strong><span>Banche centrali, inflazione e perch&eacute; una moneta che nessuno pu&ograve; manipolare conta.</span></a>
+      <a class="ws-link" href="autocustodia-bitcoin.html"><strong>Custodisci da solo</strong><span>Seed phrase, wallet e nodo: tenere i tuoi bitcoin senza chiedere permesso.</span></a>
+      <a class="ws-link" href="strumenti.html"><strong>Prova con le mani</strong><span>I simulatori interattivi: mining, transazioni, chiavi, Lightning.</span></a>
     </div>
-    <p class="ws-price-note" id="ws-price-note" hidden></p>
+    <p class="ws-social">Mi trovi anche su <a href="https://www.instagram.com/bitcoin_report_italia" target="_blank" rel="noopener noreferrer">Instagram</a> e <a href="https://www.youtube.com/@Bitcoin.Report.Italia" target="_blank" rel="noopener noreferrer">YouTube</a>. Gli avvisi delle puntate del talk sono sul <a href="https://t.me/BitcoinReportChannel" target="_blank" rel="noopener noreferrer">canale Telegram</a>.</p>
   </div>
 
-  <!-- Form -->
-  <div class="ws-form-outer" id="iscrizione">
-    <div class="section-eyebrow">// modulo di iscrizione</div>
-
-    <form id="ws-form" class="ws-form" novalidate>
-
-      <!-- Dati personali -->
-      <div class="form-block">
-        <div class="form-block-title">I tuoi dati</div>
-        <label class="field-wrap">
-          <span class="field-label">Nome e cognome (o nickname) <span class="required">*</span></span>
-          <input class="field-input" name="name" required maxlength="200" autocomplete="name" placeholder="Come vuoi essere chiamato">
-        </label>
-        <label class="field-wrap">
-          <span class="field-label">Email <span class="required">*</span></span>
-          <input class="field-input" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="tua@email.com">
-        </label>
-        <label class="field-wrap">
-          <span class="field-label">Username Telegram <span style="font-size:.85em;opacity:.6">(facoltativo)</span></span>
-          <input class="field-input" name="telegram" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@nomeutente">
-          <span class="ws-field-note">Ci serve per aggiungerti al gruppo del percorso, dove condividiamo link e avvisi delle serate.</span>
-        </label>
-      </div>
-
-      <!-- Codice sconto e passaparola -->
-      <div class="form-block">
-        <div class="form-block-title">Codice sconto e passaparola</div>
-        <label class="field-wrap">
-          <span class="field-label">Codice sconto <span style="font-size:.85em;opacity:.6">(facoltativo)</span></span>
-          <input class="field-input" name="discountCode" id="ws-code" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="">
-          <span class="ws-field-note" id="ws-code-msg" aria-live="polite"></span>
-        </label>
-        <label class="field-wrap">
-          <span class="field-label">Chi ti ha consigliato il percorso? <span style="font-size:.85em;opacity:.6">(facoltativo)</span></span>
-          <input class="field-input" name="referrer" maxlength="200" autocomplete="off" placeholder="Nome di chi ti ha parlato del percorso">
-        </label>
-        <label class="field-wrap">
-          <span class="field-label">Come ci hai conosciuto? <span style="font-size:.85em;opacity:.6">(facoltativo)</span></span>
-          <select class="field-input" name="source">
-            <option value="">&mdash; Scegli &mdash;</option>
-            <option>Instagram</option>
-            <option>TikTok</option>
-            <option>YouTube</option>
-            <option>Telegram</option>
-            <option>Bitcoin Report Talk</option>
-            <option>Passaparola</option>
-            <option>Altro</option>
-          </select>
-        </label>
-      </div>
-
-      <!-- Metodo di pagamento -->
-      <div class="form-block">
-        <div class="form-block-title">Come vuoi pagare <span class="required">*</span></div>
-        <div class="radio-group">
-          <label class="radio-option">
-            <input type="radio" name="paymentMethod" value="FIAT" required>
-            <span class="radio-label">Bonifico in Euro</span>
-          </label>
-          <label class="radio-option">
-            <input type="radio" name="paymentMethod" value="SATS">
-            <span class="radio-label">Bitcoin</span>
-          </label>
-        </div>
-
-        <!-- Istruzioni bonifico -->
-        <div id="payment-detail-fiat" class="payment-detail" hidden>
-          <div class="payment-detail-title">// istruzioni bonifico bancario</div>
-          <div class="ws-total-box">
-            <span class="ws-total-label">Totale da pagare</span>
-            <span class="ws-total-value" id="ws-total-fiat">&mdash;</span>
-          </div>
-          <div class="ws-causale" role="note">
-            <p class="ws-causale-main"><span class="ws-causale-tag">&#9888;&#65039; CAUSALE:</span> scrivi SOLO il tuo nome e cognome. NIENTE ALTRO.</p>
-            <p class="ws-causale-sub">Non aggiungere altre parole (niente &laquo;workshop&raquo;, &laquo;Bitcoin&raquo;, &laquo;iscrizione&raquo; o simili).</p>
-          </div>
-          <div class="iban-box">
-            <div class="iban-row">
-              <span class="iban-label">IBAN</span>
-              <span class="iban-value iban-copy" id="iban-number">LT143250069863429973</span>
-            </div>
-            <div class="iban-row">
-              <span class="iban-label">BIC</span>
-              <span class="iban-value iban-copy" id="iban-bic">CHASDEFX</span>
-            </div>
-            <div class="iban-row">
-              <span class="iban-label">Intestatario</span>
-              <span class="iban-value" id="iban-name">Michele Bottai</span>
-            </div>
-            <div class="iban-row">
-              <span class="iban-label">Causale</span>
-              <span class="iban-value"><strong>SOLO nome e cognome &mdash; niente altro</strong></span>
-            </div>
-          </div>
-          <p class="payment-note">&#128204; Allega la ricevuta del bonifico nel campo &ldquo;Prova di pagamento&rdquo; qui sotto.</p>
-        </div>
-
-        <!-- Istruzioni Bitcoin -->
-        <div id="payment-detail-sats" class="payment-detail" hidden>
-          <div class="payment-detail-title">// pagamento in Bitcoin</div>
-          <div class="ws-total-box">
-            <span class="ws-total-label">Totale da pagare</span>
-            <span class="ws-total-value" id="ws-total-sats">&mdash;</span>
-          </div>
-          <p style="margin:0 0 1rem"><a href="#" id="ws-btc-pay" class="ws-btc-pay" target="_blank" rel="noopener noreferrer">Paga in bitcoin (onchain) &rarr;</a></p>
-          <div class="ws-notice" id="ws-btc-notice">
-            <strong>Paga in bitcoin con il pulsante qui sopra (si apre in una nuova scheda), poi torna qui e allega la prova:</strong> uno screenshot della fattura pagata oppure il numero della fattura o il txid nelle note.
-          </div>
-          <p class="ws-field-note">Vuoi pagare via Lightning? Scrivimi su Telegram a <a href="https://t.me/KZ_Mik" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">@KZ_Mik</a>.</p>
-        </div>
-      </div>
-
-      <!-- Prova di pagamento -->
-      <div class="form-block">
-        <label class="field-wrap">
-          <span class="field-label">Prova di pagamento <span class="required" id="ws-proof-star">*</span></span>
-          <span class="field-hint" id="ws-proof-hint">Immagine o PDF (PDF max 4 MB; le foto grandi vengono ridotte in automatico). Ricevuta del bonifico o screenshot della transazione.</span>
-          <input class="field-input field-file" type="file" name="paymentProof" id="ws-proof" accept="image/*,application/pdf">
-        </label>
-      </div>
-
-      <!-- Note -->
-      <div class="form-block">
-        <label class="field-wrap">
-          <span class="field-label" id="ws-notes-label">Note <span style="font-size:.85em;opacity:.6">(facoltative)</span></span>
-          <textarea class="field-input field-textarea" name="notes" id="ws-notes" maxlength="500" rows="3" placeholder="Scrivi qui&hellip;"></textarea>
-        </label>
-      </div>
-
-      <!-- Honeypot -->
-      <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px">
-        <label>Sito web <input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label>
-      </div>
-
-      <!-- Turnstile -->
-      <div class="form-block" style="padding:1.2rem 1.4rem">
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAEs9biWczLHHZj8V"></div>
-      </div>
-
-      <!-- Submit -->
-      <div>
-        <p class="ws-blocked" id="ws-blocked" hidden></p>
-        <p class="ws-causale-reminder" id="ws-causale-reminder" hidden>&#9888;&#65039; Causale: solo nome e cognome</p>
-        <button type="submit" id="ws-submit" class="submit-btn">Invia iscrizione</button>
-        <p id="ws-msg" class="ws-msg" role="status" aria-live="polite"></p>
-      </div>
-
-    </form>
-  </div>
-
-  <!-- FAQ -->
-  <div style="margin-top:3.5rem">
+  <!-- Domande e programma -->
+  <div class="ws-block">
     <div class="section-eyebrow">// domande frequenti</div>
     <div class="faq-list">
-      <details class="faq-item"><summary>Parto da zero, ce la faccio?</summary><p>S&#236;: il percorso &#232; pensato per chi parte da zero. Alterna spiegazione e pratica dal vivo, e dopo ogni lezione ricevi registrazione e dispensa in PDF.</p></details>
-      <details class="faq-item"><summary>Devo comprare prima un hardware wallet?</summary><p>No. Non serve avere niente prima: nel percorso usiamo wallet software gratuiti. Gli hardware wallet non fanno parte delle lezioni.</p></details>
-      <details class="faq-item"><summary>Mi servono un nodo o Tor?</summary><p>No, li incontriamo lungo il percorso, quando servono.</p></details>
-      <details class="faq-item"><summary>Va bene il mio computer?</summary><p>Basta un computer con Windows, macOS o Linux, pi&#249; uno smartphone.</p></details>
-      <details class="faq-item"><summary>Si parla di trading, altcoin o DeFi?</summary><p>No: il percorso &#232; solo su Bitcoin.</p></details>
-      <details class="faq-item"><summary>Come seguo le serate?</summary><p>Su Zoom: il link arriva via mail e su Telegram poco prima di ogni serata. Se non puoi esserci, ricevi la registrazione.</p></details>
+      <details class="faq-item"><summary>Posso ancora entrare nel percorso in corso?</summary><p>No, le iscrizioni sono chiuse. <a href="#avvisami">Chiedimi di avvisarti</a> per le prossime cose che organizzo.</p></details>
+      <details class="faq-item"><summary>Ci sar&agrave; un altro ciclo per principianti?</summary><p>Per ora non &egrave; in programma. Se ti interessa scrivimelo quando chiedi di essere avvisato: decido cosa organizzare anche da quello che mi chiedete.</p></details>
+      <details class="faq-item"><summary>Cosa si fa nel percorso Bitcoin?</summary>
+        <ol class="ws-program">
+          <li><strong>Perch&eacute; Bitcoin.</strong> Storia della moneta e il problema delle valute fiat.</li>
+          <li><strong>Il tuo primo acquisto.</strong> Comprare i primi sats evitando gli errori comuni.</li>
+          <li><strong>Il tuo wallet.</strong> Sparrow, seed phrase e primo trasferimento.</li>
+          <li><strong>Bitcoin dalle basi.</strong> Blockchain, transazioni e mining.</li>
+          <li><strong>Importare un wallet e gestirlo.</strong> Ripristino e wallet watch-only.</li>
+          <li><strong>Lightning.</strong> Ricevere e spendere con pagamenti istantanei.</li>
+          <li><strong>Acquisti P2P e swap.</strong> Usare Bitcoin senza intermediari.</li>
+          <li><strong>Il tuo percorso di sovranit&agrave;.</strong> Sintesi e prossimi passi.</li>
+        </ol>
+        <p>&Egrave; il programma del percorso in corso: otto serate su Zoom, con registrazione e dispensa.</p>
+      </details>
+      <details class="faq-item"><summary>Parto da zero, da dove comincio?</summary><p>Dal PDF gratuito qui sopra e poi da <a href="avvicinarsi-bitcoin.html">Come avvicinarsi a Bitcoin</a>. Non serve sapere nulla prima.</p></details>
+      <details class="faq-item"><summary>Sono gi&agrave; iscritto al percorso in corso, cosa cambia?</summary><p>Niente. Link, registrazioni e dispense continuano ad arrivarti come sempre. Se ti manca qualcosa scrivimi su Telegram a <a href="https://t.me/KZ_Mik" target="_blank" rel="noopener noreferrer">@KZ_Mik</a>.</p></details>
     </div>
   </div>
 
@@ -485,262 +216,9 @@ function toggleTheme() {
 }
 
 window.addEventListener('scroll', function () {
-  var scrolled = window.scrollY;
   var total = document.body.scrollHeight - window.innerHeight;
-  var pct = total > 0 ? scrolled / total * 100 : 0;
-  document.getElementById('reading-bar').style.width = pct + '%';
+  document.getElementById('reading-bar').style.width = (total > 0 ? window.scrollY / total * 100 : 0) + '%';
 });
-
-(function () {
-  var API = 'https://bitcoin-report-gestione.vercel.app';
-  var cfg = window.WS_CONFIG;
-  var form = document.getElementById('ws-form');
-  var msg = document.getElementById('ws-msg');
-  var btn = document.getElementById('ws-submit');
-  var blocked = document.getElementById('ws-blocked');
-  var fiatBox = document.getElementById('payment-detail-fiat');
-  var satsBox = document.getElementById('payment-detail-sats');
-  var proof = document.getElementById('ws-proof');
-  var notes = document.getElementById('ws-notes');
-  var calendarReady = false;
-
-  // ── Prezzo: early bird fino alla scadenza condivisa (iscrizioni.js) ──
-  function eur(n) { return n + '\u20ac'; }
-  var codeInput = document.getElementById('ws-code');
-  var codeMsg = document.getElementById('ws-code-msg');
-  function renderPrice() {
-    var code = codeInput.value;
-    var status = cfg.codeStatus(code);
-    var early = cfg.isEarlyBird();
-    var price = cfg.currentPrice(undefined, code);
-    var valueEl = document.getElementById('ws-price-value');
-    var noteEl = document.getElementById('ws-price-note');
-    var badge = document.getElementById('ws-price-badge');
-    if (early) {
-      valueEl.innerHTML = '<span class="ws-price-old">' + eur(cfg.priceFull) + '</span>' + eur(price);
-      noteEl.textContent = 'Early bird: ' + eur(cfg.priceEarly) + ' fino a domenica 22 novembre 2026, ore 23:59. Dopo la scadenza il prezzo \u00e8 ' + eur(cfg.priceFull) + '.';
-      noteEl.hidden = false;
-      badge.textContent = 'Early bird';
-      badge.hidden = false;
-    } else if (price < cfg.priceFull) {
-      valueEl.innerHTML = '<span class="ws-price-old">' + eur(cfg.priceFull) + '</span>' + eur(price);
-      noteEl.textContent = 'Codice ' + cfg.discountCode + ' applicato: ' + eur(price) + ' invece di ' + eur(cfg.priceFull) + '.';
-      noteEl.hidden = false;
-      badge.textContent = 'Codice sconto';
-      badge.hidden = false;
-    } else {
-      valueEl.textContent = eur(price);
-      noteEl.hidden = true;
-      badge.hidden = true;
-    }
-    codeMsg.textContent =
-      status === 'valid' ? 'Codice applicato: ' + eur(cfg.discountPrice) + ' invece di ' + eur(cfg.priceFull) :
-      status === 'expired' ? 'Codice scaduto' :
-      status === 'invalid' ? 'Codice non valido' : '';
-    codeMsg.style.color = status === 'valid' ? 'var(--green)' : (status === 'none' ? '' : 'var(--red)');
-    document.getElementById('ws-btc-pay').href = cfg.btcPayLink(undefined, code);
-    var total = eur(price);
-    document.getElementById('ws-total-fiat').textContent = total;
-    document.getElementById('ws-total-sats').textContent = total;
-  }
-  codeInput.addEventListener('input', renderPrice);
-  renderPrice();
-  setInterval(renderPrice, 30000);
-
-  // ── Metodo di pagamento ──
-  function selectedMethod() {
-    var r = form.querySelector('input[name="paymentMethod"]:checked');
-    return r ? r.value : null;
-  }
-  function refreshPaymentUi() {
-    var m = selectedMethod();
-    fiatBox.hidden = m !== 'FIAT';
-    satsBox.hidden = m !== 'SATS';
-    document.getElementById('ws-causale-reminder').hidden = m !== 'FIAT';
-    var sats = m === 'SATS';
-    document.getElementById('ws-proof-star').hidden = sats;
-    document.getElementById('ws-proof-hint').textContent = sats
-      ? 'Facoltativa se scrivi il numero della fattura o il txid nelle note. Immagine o PDF (PDF max 4 MB; le foto grandi vengono ridotte in automatico).'
-      : 'Immagine o PDF (PDF max 4 MB; le foto grandi vengono ridotte in automatico). Ricevuta del bonifico o screenshot della transazione.';
-    document.getElementById('ws-notes-label').innerHTML = sats
-      ? 'Note (qui puoi incollare il numero della fattura o il txid se non alleghi uno screenshot)'
-      : 'Note <span style="font-size:.85em;opacity:.6">(facoltative)</span>';
-  }
-  form.querySelectorAll('input[name="paymentMethod"]').forEach(function (r) {
-    r.addEventListener('change', refreshPaymentUi);
-  });
-
-  // ── Workshop del ciclo: tutti e 8, dall'elenco pubblico (data >= 1 dicembre 2026) ──
-  function addIds(ids) {
-    ids.forEach(function (id) {
-      var i = document.createElement('input');
-      i.type = 'hidden'; i.name = 'workshopIds'; i.value = id;
-      form.appendChild(i);
-    });
-  }
-  // Errori dopo un possibile pagamento: avvisa di non pagare due volte.
-  function showWithHelp(el, text) {
-    el.textContent = text + ' Se hai gi\u00e0 pagato, NON pagare di nuovo: scrivimi su Telegram ';
-    var a = document.createElement('a');
-    a.href = 'https://t.me/KZ_Mik';
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = '@KZ_Mik';
-    a.style.color = 'inherit';
-    a.style.textDecoration = 'underline';
-    el.appendChild(a);
-    el.appendChild(document.createTextNode(' e mandami la ricevuta.'));
-  }
-  function block(text) {
-    showWithHelp(blocked, text);
-    blocked.hidden = false;
-    btn.disabled = true;
-  }
-  fetch(API + '/api/public/workshop/open')
-    .then(function (r) { return r.json(); })
-    .then(function (data) {
-      var start = new Date(cfg.cycleStart).getTime();
-      var cycle = (data.workshops || []).filter(function (w) {
-        return new Date(w.date).getTime() >= start;
-      });
-      // Dopo l'inizio del ciclo le serate gia' passate non sono piu' nell'elenco:
-      // chi si iscrive in corsa viene iscritto alle serate rimaste.
-      if (cycle.length === 0 || cycle.length > cfg.expectedWorkshops) {
-        block('Il calendario non \u00e8 ancora completo: riprova tra poco.');
-        return;
-      }
-      addIds(cycle.map(function (w) { return w.id; }));
-      calendarReady = true;
-    })
-    .catch(function () {
-      block('Non riesco a caricare il calendario: ricarica la pagina.');
-    });
-
-  function fail(text) { msg.textContent = text; msg.className = 'ws-msg err'; }
-  function failWithHelp(text) { showWithHelp(msg, text); msg.className = 'ws-msg err'; }
-
-  // ── Ricevuta: il server rifiuta richieste oltre 4,5 MB, quindi il file deve stare entro 4 MB ──
-  var MAX_PROOF = 4000000;
-  var SHRINK_OVER = 1500000; // sotto questa soglia il file parte cosi' com'e'
-
-  // Ridisegna la foto come JPEG piu' piccolo; null se il browser non ci riesce.
-  function shrinkImage(file) {
-    return new Promise(function (resolve) {
-      var url = URL.createObjectURL(file);
-      var img = new Image();
-      var steps = [[2000, 0.85], [1600, 0.8], [1200, 0.75]];
-      function done(blob) { URL.revokeObjectURL(url); resolve(blob); }
-      function attempt(i) {
-        try {
-          var scale = Math.min(1, steps[i][0] / Math.max(img.width, img.height));
-          var canvas = document.createElement('canvas');
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          var ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#fff'; // le trasparenze diventerebbero nere nel JPEG
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          canvas.toBlob(function (blob) {
-            if (blob && blob.size <= MAX_PROOF) done(blob);
-            else if (i + 1 < steps.length) attempt(i + 1);
-            else done(null);
-          }, 'image/jpeg', steps[i][1]);
-        } catch (err) { done(null); }
-      }
-      img.onload = function () { attempt(0); };
-      img.onerror = function () { done(null); };
-      img.src = url;
-    });
-  }
-  function isImage(file) { return file.type.indexOf('image/') === 0; }
-  // Il file da inviare, oppure null se resta troppo grande.
-  function prepareProof(file) {
-    var original = file.size <= MAX_PROOF ? file : null;
-    if (!isImage(file) || file.size <= SHRINK_OVER) return Promise.resolve(original);
-    return shrinkImage(file).then(function (blob) {
-      return blob && blob.size < file.size ? blob : original;
-    });
-  }
-  function failTooBig(file) {
-    failWithHelp(isImage(file)
-      ? 'Non riesco a ridurre questa immagine sotto i 4 MB: allega uno screenshot della ricevuta.'
-      : 'Il file supera il limite di 4 MB: allega uno screenshot o una foto della ricevuta.');
-  }
-  // Avviso subito per i file che non si possono ridurre (PDF).
-  proof.addEventListener('change', function () {
-    msg.textContent = '';
-    msg.className = 'ws-msg';
-    var file = proof.files && proof.files[0];
-    if (file && !isImage(file) && file.size > MAX_PROOF) failTooBig(file);
-  });
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    msg.textContent = '';
-    msg.className = 'ws-msg';
-    if (!calendarReady) { fail('Il calendario non \u00e8 stato caricato. Ricarica la pagina.'); return; }
-
-    var name = form.elements['name'].value.trim();
-    var email = form.elements['email'];
-    var method = selectedMethod();
-    var hasFile = proof.files && proof.files.length > 0;
-    var hasNotes = notes.value.trim() !== '';
-
-    if (!name) { fail('Inserisci il tuo nome.'); return; }
-    if (!email.value.trim() || !email.checkValidity()) { fail('Inserisci un indirizzo email valido.'); return; }
-    if (!method) { fail('Scegli come vuoi pagare.'); return; }
-    if (method === 'FIAT' && !hasFile) { fail('Allega la ricevuta del bonifico.'); return; }
-    if (method === 'SATS' && !hasFile && !hasNotes) {
-      fail('Per pagare in bitcoin allega uno screenshot della fattura pagata oppure scrivi il numero della fattura o il txid nelle note.');
-      return;
-    }
-
-    btn.disabled = true;
-    var file = hasFile ? proof.files[0] : null;
-    msg.textContent = 'Invio in corso\u2026';
-
-    // Se l'invio non riesce serve un token anti-bot nuovo per riprovare.
-    function sendFailed(text) {
-      failWithHelp(text);
-      btn.disabled = false;
-      if (window.turnstile) window.turnstile.reset();
-    }
-
-    (file ? prepareProof(file) : Promise.resolve(null)).then(function (ready) {
-      if (file && !ready) { failTooBig(file); btn.disabled = false; return; }
-      var body = new FormData(form);
-      if (ready && ready !== file) body.set('paymentProof', ready, 'ricevuta.jpg');
-      return fetch(API + '/api/public/workshop/signup', { method: 'POST', body: body })
-        .then(function (r) {
-          return r.text().then(function (t) {
-            var b = {};
-            try { b = JSON.parse(t) || {}; } catch (err) {}
-            return { s: r.status, b: b };
-          });
-        })
-        .then(function (res) {
-          if (res.s === 200 && res.b.ok) {
-            form.querySelectorAll('input[name="workshopIds"]').forEach(function (i) { i.remove(); });
-            form.reset();
-            refreshPaymentUi();
-            renderPrice();
-            if (window.turnstile) window.turnstile.reset();
-            msg.innerHTML = 'Iscrizione ricevuta, verifichiamo il pagamento a mano e ti confermiamo.<br>Nel frattempo, scarica il documento di benvenuto: <a href="/downloads/benvenuto-workshop.pdf" download class="ws-success-pdf">&#128196; Scarica il PDF</a>';
-            msg.className = 'ws-msg ok';
-            calendarReady = false; // evita un secondo invio identico senza ricaricare
-            btn.disabled = true;
-            btn.textContent = 'Iscrizione inviata';
-          } else {
-            sendFailed(res.b.error || (res.s === 413
-              ? 'Il file allegato \u00e8 troppo grande.'
-              : 'L\u2019iscrizione non \u00e8 stata confermata (errore ' + res.s + ').'));
-          }
-        });
-    }).catch(function () {
-      sendFailed('Non ho ricevuto conferma dell\u2019invio: controlla la connessione.');
-    });
-  });
-})();
 </script>
 
 </body>
